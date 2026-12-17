@@ -376,6 +376,43 @@
       100% { box-shadow: inset 0 0 0 4px #DC2626, 0 0 22px rgba(239, 68, 68, 0.9); }
     }
 
+    /* Gợi ý trong chế độ Cờ Thế & Trò Chuyện */
+    .chess-cell.puzzle-hint-from {
+      background-color: #FEF08A !important;
+      outline: 4px solid #EAB308 !important;
+      outline-offset: -4px;
+      animation: pulseSoft 1s infinite ease-in-out;
+      z-index: 16;
+    }
+    .chess-cell.puzzle-hint-to {
+      background-color: #BBF7D0 !important;
+      outline: 4px dashed #16A34A !important;
+      outline-offset: -4px;
+      animation: pulseSoft 1s infinite ease-in-out;
+      z-index: 17;
+    }
+    .chess-cell.puzzle-hint-to::after {
+      content: '✨ ĐÂY!';
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      background: #15803D;
+      color: #fff;
+      font-size: 8px;
+      font-weight: 900;
+      padding: 1px 4px;
+      border-radius: 5px;
+      z-index: 25;
+      pointer-events: none;
+    }
+    @keyframes micPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65); }
+      50% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+    }
+    .mic-listening {
+      animation: micPulse 1.1s infinite;
+    }
+
     /* Tọa độ cờ vua (a-h, 1-8) trên bàn cờ */
     .coord-label {
       position: absolute;
@@ -540,24 +577,28 @@
       </a>
 
       <!-- Menu Tabs chuyển nhanh phong cách Glassmorphism -->
-      <div class="hidden md:flex items-center gap-2">
-        <button onclick="switchTab('fullboard')" id="tabBtnHome" class="btn-kid bg-gradient-to-b from-amber-300 to-amber-500 text-amber-950 font-black px-4 py-1.5 rounded-full shadow-[0_4px_12px_rgba(245,158,11,0.4)] border border-amber-200 flex items-center gap-1.5 text-xs sm:text-sm">
+      <div class="hidden md:flex items-center gap-1.5 lg:gap-2 flex-wrap">
+        <button onclick="switchTab('fullboard')" id="tabBtnHome" class="btn-kid bg-gradient-to-b from-amber-300 to-amber-500 text-amber-950 font-black px-3.5 py-1.5 rounded-full shadow-[0_4px_12px_rgba(245,158,11,0.4)] border border-amber-200 flex items-center gap-1.5 text-xs sm:text-sm">
           <span>🏠</span> <span>Trang Chủ</span>
         </button>
 
-        <button onclick="switchTab('fullboard')" id="tabBtnFullboard" class="btn-kid bg-blue-950/70 hover:bg-blue-900/90 text-blue-100 hover:text-white font-bold px-3.5 py-1.5 rounded-full border border-blue-400/30 transition flex items-center gap-1.5 text-xs sm:text-sm">
+        <button onclick="switchTab('fullboard')" id="tabBtnFullboard" class="btn-kid bg-blue-950/70 hover:bg-blue-900/90 text-blue-100 hover:text-white font-bold px-3 py-1.5 rounded-full border border-blue-400/30 transition flex items-center gap-1.5 text-xs sm:text-sm">
           <span>♟️</span> <span>Bàn Cờ Chuẩn</span>
         </button>
 
-        <button onclick="switchTab('lessons')" id="tabBtnLessons" class="btn-kid bg-blue-950/70 hover:bg-blue-900/90 text-blue-100 hover:text-white font-bold px-3.5 py-1.5 rounded-full border border-blue-400/30 transition flex items-center gap-1.5 text-xs sm:text-sm">
-          <span>🏆</span> <span>Giáo Trình Chess.com</span>
+        <button onclick="switchTab('puzzles')" id="tabBtnPuzzles" class="btn-kid bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white font-bold px-3 py-1.5 rounded-full border border-amber-300/60 shadow-sm transition flex items-center gap-1.5 text-xs sm:text-sm">
+          <span>🧩</span> <span>Thế Cờ & Trò Chuyện</span>
         </button>
 
-        <button onclick="switchTab('fullboard'); document.getElementById('aiDifficultyContainer').scrollIntoView({behavior: 'smooth'})" id="tabBtnAi" class="btn-kid bg-blue-950/70 hover:bg-blue-900/90 text-blue-100 hover:text-white font-bold px-3.5 py-1.5 rounded-full border border-blue-400/30 transition flex items-center gap-1.5 text-xs sm:text-sm">
+        <button onclick="switchTab('lessons')" id="tabBtnLessons" class="btn-kid bg-blue-950/70 hover:bg-blue-900/90 text-blue-100 hover:text-white font-bold px-3 py-1.5 rounded-full border border-blue-400/30 transition flex items-center gap-1.5 text-xs sm:text-sm">
+          <span>🏆</span> <span>Giáo Trình</span>
+        </button>
+
+        <button onclick="switchTab('fullboard'); document.getElementById('aiDifficultyContainer').scrollIntoView({behavior: 'smooth'})" id="tabBtnAi" class="btn-kid bg-blue-950/70 hover:bg-blue-900/90 text-blue-100 hover:text-white font-bold px-3 py-1.5 rounded-full border border-blue-400/30 transition flex items-center gap-1.5 text-xs sm:text-sm">
           <span>🤖</span> <span>Vua AI</span>
         </button>
 
-        <button onclick="switchTab('levels')" id="tabBtnLevels" class="btn-kid bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold px-3.5 py-1.5 rounded-full border border-purple-300/40 shadow-sm transition flex items-center gap-1.5 text-xs sm:text-sm">
+        <button onclick="switchTab('levels')" id="tabBtnLevels" class="btn-kid bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold px-3 py-1.5 rounded-full border border-purple-300/40 shadow-sm transition flex items-center gap-1.5 text-xs sm:text-sm">
           <span>⚔️</span> <span>Đấu Với</span>
         </button>
       </div>
@@ -594,7 +635,13 @@
           </svg>
         </div>
       </div>
-
+    </div>
+    <!-- Thanh chuyển nhanh cho màn hình điện thoại / máy tính bảng nhỏ -->
+    <div class="flex md:hidden items-center gap-1.5 px-3 pb-2 overflow-x-auto scrollbar-none relative z-10">
+      <button onclick="switchTab('fullboard')" id="mobTabBtn_fullboard" class="px-3 py-1 rounded-full bg-amber-400 text-amber-950 font-black text-xs whitespace-nowrap shrink-0 shadow-sm">♟️ Bàn Cờ</button>
+      <button onclick="switchTab('puzzles')" id="mobTabBtn_puzzles" class="px-3 py-1 rounded-full bg-orange-500 text-white font-bold text-xs whitespace-nowrap shrink-0 shadow-sm">🧩 Thế Cờ & Trò Chuyện</button>
+      <button onclick="switchTab('lessons')" id="mobTabBtn_lessons" class="px-3 py-1 rounded-full bg-blue-900/80 text-blue-100 font-bold text-xs whitespace-nowrap shrink-0 border border-blue-400/30">🏆 Giáo Trình</button>
+      <button onclick="switchTab('levels')" id="mobTabBtn_levels" class="px-3 py-1 rounded-full bg-purple-600 text-white font-bold text-xs whitespace-nowrap shrink-0">⚔️ Đấu Với</button>
     </div>
   </header>
 
@@ -794,7 +841,10 @@
                   <span class="text-2xl">🏆</span>
                   <span class="text-xs font-black uppercase tracking-wider text-amber-700">Trợ Lý Cờ Vua</span>
                 </div>
-                <h4 class="text-xl sm:text-2xl font-black text-slate-800 leading-tight" id="selectedPieceName">Đến lượt bé đi cờ!</h4>
+                <div class="flex items-center gap-2">
+                  <span id="selectedPieceIcon" class="inline-flex w-7 h-7 items-center justify-center shrink-0 empty:hidden"></span>
+                  <h4 class="text-xl sm:text-2xl font-black text-slate-800 leading-tight" id="selectedPieceName">Đến lượt bé đi cờ!</h4>
+                </div>
                 
                 <div class="flex items-start gap-2 mt-2.5">
                   <span class="text-emerald-600 font-black text-base shrink-0">✔</span>
@@ -804,12 +854,71 @@
                 </div>
 
                 <div class="bg-amber-100/90 p-2.5 rounded-2xl border border-amber-300 flex items-start gap-2 text-xs font-extrabold text-amber-950 mt-2.5" id="selectedPieceDesc">
-                  <span>💡</span> <span>Chạm vào quân cờ để nhìn vàng đi xung đen khi đường bé đi!</span>
+                  <span>💡</span> <span>Chạm vào quân cờ để nhìn chấm vàng gợi ý đường đi cho bé nhé!</span>
                 </div>
               </div>
 
-              <!-- Mascot Hoàng Tử Nhí Thần Đồng Cờ Vua -->
-              <img src="images/mascot.png" alt="Mascot Hoàng tử nhí" class="w-24 sm:w-28 h-auto object-contain shrink-0 drop-shadow-md">
+              <!-- Mascot Hoàng Tử Nhí Thần Đồng Cờ Vua (Thuần SVG Vector) -->
+              <div class="w-24 sm:w-28 shrink-0 flex items-center justify-center select-none relative">
+                <svg viewBox="0 0 140 170" class="w-full h-auto drop-shadow-[0_8px_16px_rgba(0,0,0,0.15)] overflow-visible">
+                  <defs>
+                    <linearGradient id="crownGoldGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#FEF08A"/>
+                      <stop offset="35%" stop-color="#FBBF24"/>
+                      <stop offset="70%" stop-color="#F59E0B"/>
+                      <stop offset="100%" stop-color="#B45309"/>
+                    </linearGradient>
+                    <linearGradient id="capeRedGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#EF4444"/>
+                      <stop offset="40%" stop-color="#DC2626"/>
+                      <stop offset="100%" stop-color="#991B1B"/>
+                    </linearGradient>
+                    <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#FFF5EB"/>
+                      <stop offset="60%" stop-color="#FED7AA"/>
+                      <stop offset="100%" stop-color="#FDBA74"/>
+                    </linearGradient>
+                    <linearGradient id="pedestalGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#FFFFFF"/>
+                      <stop offset="50%" stop-color="#E2E8F0"/>
+                      <stop offset="100%" stop-color="#CBD5E1"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M 108 22 Q 110 30 118 32 Q 110 34 108 42 Q 106 34 98 32 Q 106 30 108 22 Z" fill="#FBBF24"/>
+                  <path d="M 22 45 Q 23.5 50 28 51 Q 23.5 52 22 57 Q 20.5 52 16 51 Q 20.5 50 22 45 Z" fill="#FBBF24" opacity="0.9"/>
+                  <ellipse cx="68" cy="160" rx="42" ry="8" fill="#94A3B8" opacity="0.4"/>
+                  <ellipse cx="68" cy="158" rx="40" ry="7.5" fill="url(#pedestalGrad)" stroke="#94A3B8" stroke-width="1.5"/>
+                  <path d="M 36 86 C 18 102 20 148 30 156 C 42 160 94 160 106 156 C 116 148 118 102 100 86 Z" fill="url(#capeRedGrad)" stroke="#7F1D1D" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M 42 84 L 94 84 L 98 135 C 98 140 88 143 68 143 C 48 143 38 140 38 135 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+                  <path d="M 52 84 L 68 106 L 84 84" fill="none" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <rect x="40" y="122" width="56" height="9" rx="2" fill="url(#crownGoldGrad)" stroke="#B45309" stroke-width="1.2"/>
+                  <rect x="62" y="119" width="12" height="15" rx="2.5" fill="#FEF08A" stroke="#B45309" stroke-width="1.5"/>
+                  <circle cx="68" cy="126.5" r="3" fill="#DC2626"/>
+                  <path d="M 94 90 C 108 96 112 110 104 120" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+                  <circle cx="103" cy="120" r="6" fill="url(#skinGrad)" stroke="#FDBA74" stroke-width="1.2"/>
+                  <path d="M 42 90 C 26 94 18 104 20 114" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+                  <circle cx="21" cy="113" r="7.5" fill="url(#skinGrad)" stroke="#EA580C" stroke-width="1.2"/>
+                  <path d="M 20 112 C 18 102 14 96 19 92 C 24 94 24 102 24 110" fill="url(#skinGrad)" stroke="#EA580C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <ellipse cx="68" cy="56" rx="30" ry="28" fill="url(#skinGrad)" stroke="#FDBA74" stroke-width="1.5"/>
+                  <ellipse cx="46" cy="64" rx="5.5" ry="3.5" fill="#FDA4AF" opacity="0.8"/>
+                  <ellipse cx="90" cy="64" rx="5.5" ry="3.5" fill="#FDA4AF" opacity="0.8"/>
+                  <ellipse cx="53" cy="52" rx="5.5" ry="8" fill="#0F172A"/>
+                  <circle cx="51" cy="49" r="2.5" fill="#FFFFFF"/>
+                  <ellipse cx="83" cy="52" rx="5.5" ry="8" fill="#0F172A"/>
+                  <circle cx="81" cy="49" r="2.5" fill="#FFFFFF"/>
+                  <path d="M 47 42 Q 53 38 59 42" fill="none" stroke="#78350F" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M 77 42 Q 83 38 89 42" fill="none" stroke="#78350F" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M 56 63 Q 68 78 80 63 Z" fill="#BE123C" stroke="#881337" stroke-width="1.8" stroke-linejoin="round"/>
+                  <path d="M 60 63.5 Q 68 66 76 63.5" fill="#FFFFFF"/>
+                  <path d="M 44 30 L 50 10 L 60 22 L 68 6 L 76 22 L 86 10 L 92 30 Z" fill="url(#crownGoldGrad)" stroke="#B45309" stroke-width="2.2" stroke-linejoin="round"/>
+                  <circle cx="50" cy="10" r="3" fill="#FDE047" stroke="#B45309" stroke-width="1.2"/>
+                  <circle cx="68" cy="6" r="3.5" fill="#FDE047" stroke="#B45309" stroke-width="1.2"/>
+                  <circle cx="86" cy="10" r="3" fill="#FDE047" stroke="#B45309" stroke-width="1.2"/>
+                  <circle cx="53" cy="30" r="2.2" fill="#3B82F6"/>
+                  <circle cx="68" cy="30" r="2.5" fill="#EF4444"/>
+                  <circle cx="83" cy="30" r="2.2" fill="#10B981"/>
+                </svg>
+              </div>
             </div>
           </div>
 
@@ -851,21 +960,21 @@
 
       </div>
 
-      <!-- Banner phía dưới: Cờ Thế Giảng Bài (Đúng y như Mockup) -->
+      <!-- Banner phía dưới: Cờ Thế Giảng Bài & Trò Chuyện -->
       <div class="bg-gradient-to-r from-[#FFFDF7] to-[#FFF6DC] rounded-full border-4 border-amber-300 shadow-kid p-2.5 sm:p-3 px-4 sm:px-6 flex items-center justify-between gap-3 max-w-5xl mx-auto mt-5 sm:mt-6">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-b from-amber-300 to-amber-500 text-amber-950 border-2 border-amber-600 flex items-center justify-center text-xl sm:text-2xl shadow-sm shrink-0">
-            🏆
+            🧩
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <h5 class="text-sm sm:text-base font-black text-slate-800">Cờ Thế Giảng Bài</h5>
-              <span class="bg-amber-400 text-amber-950 text-[10px] sm:text-xs px-2.5 py-0.5 rounded-full font-black border border-amber-500 shadow-sm">Đề xuất</span>
+              <h5 class="text-sm sm:text-base font-black text-slate-800">Phòng Cờ Thế &amp; Trò Chuyện Giảng Bài</h5>
+              <span class="bg-amber-400 text-amber-950 text-[10px] sm:text-xs px-2.5 py-0.5 rounded-full font-black border border-amber-500 shadow-sm">Mới ✨</span>
             </div>
-            <p class="text-xs sm:text-sm font-bold text-slate-600">Cho hiệp sĩ nhí! Bé hãy điều khiển quân Trắng đấu với bạn Cờ Đen nhé!</p>
+            <p class="text-xs sm:text-sm font-bold text-slate-600">Giải 10 thế cờ chiếu hết, bắt đôi, đòn ghim và trò chuyện trực tiếp cùng cô để học cờ!</p>
           </div>
         </div>
-        <button onclick="switchTab('levels')" class="btn-kid w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-b from-amber-300 to-amber-400 hover:from-amber-400 hover:to-amber-500 text-amber-950 border-2 border-amber-600 flex items-center justify-center font-black text-base sm:text-lg shadow-sm shrink-0" title="Chơi các màn cờ thế thử thách">
+        <button onclick="switchTab('puzzles')" class="btn-kid w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-b from-amber-300 to-amber-400 hover:from-amber-400 hover:to-amber-500 text-amber-950 border-2 border-amber-600 flex items-center justify-center font-black text-base sm:text-lg shadow-sm shrink-0" title="Mở chế độ Thế Cờ & Trò Chuyện">
           ➔
         </button>
       </div>
@@ -1233,6 +1342,173 @@
 
     </section>
 
+    <!-- ==================== PHẦN 3B: CỜ THẾ & TRÒ CHUYỆN CÙNG CÔ GIÁO CỜ VUA ==================== -->
+    <section id="puzzlesSection" class="tab-content max-w-6xl mx-auto px-3 sm:px-4 py-4 hidden">
+      <!-- Tiêu đề Phòng Cờ Thế & Trò Chuyện -->
+      <div class="text-center max-w-3xl mx-auto mb-4">
+        <span class="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white font-black text-xs sm:text-sm px-4 py-1.5 rounded-full border border-amber-200 shadow-sm inline-block mb-2">
+          🧩 CỜ THẾ THÔNG MINH &amp; TRÒ CHUYỆN HỌC CỜ 💬
+        </span>
+        <h3 class="text-2xl sm:text-4xl font-black text-slate-800 mb-1 leading-tight">
+          Giải Thế Cờ Hay · Nói Chuyện Cùng Cô
+        </h3>
+        <p class="text-xs sm:text-base font-bold text-slate-600">
+          Tìm nước đi xuất sắc trên bàn cờ bên trái, hoặc bấm Micro 🎤 / gõ câu hỏi để trò chuyện học cờ cùng cô bên phải!
+        </p>
+      </div>
+
+      <!-- Thanh Lọc Chủ Đề Thế Cờ & Tiến Độ -->
+      <div class="bg-gradient-to-b from-[#FFFDF7] to-[#FFF6DC] p-3 sm:p-4 rounded-[28px] border-4 border-amber-300 shadow-kid mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <button onclick="filterPuzzles('all')" id="puzCat_all" class="btn-kid px-3.5 py-1.5 rounded-2xl font-black text-xs sm:text-sm bg-gradient-to-b from-amber-300 to-amber-500 text-amber-950 border-2 border-amber-600 shadow-kid-sm flex items-center gap-1.5">
+              <span>🌟</span> <span>Tất Cả (10 Thế)</span>
+            </button>
+            <button onclick="filterPuzzles('mate1')" id="puzCat_mate1" class="btn-kid px-3.5 py-1.5 rounded-2xl font-black text-xs sm:text-sm bg-white hover:bg-rose-50 text-slate-700 border-2 border-rose-200 shadow-sm flex items-center gap-1.5">
+              <span>👑</span> <span>Chiếu Hết 1 Nước</span>
+            </button>
+            <button onclick="filterPuzzles('fork')" id="puzCat_fork" class="btn-kid px-3.5 py-1.5 rounded-2xl font-black text-xs sm:text-sm bg-white hover:bg-amber-50 text-slate-700 border-2 border-amber-200 shadow-sm flex items-center gap-1.5">
+              <span>⚡</span> <span>Đòn Bắt Đôi</span>
+            </button>
+            <button onclick="filterPuzzles('pin')" id="puzCat_pin" class="btn-kid px-3.5 py-1.5 rounded-2xl font-black text-xs sm:text-sm bg-white hover:bg-purple-50 text-slate-700 border-2 border-purple-200 shadow-sm flex items-center gap-1.5">
+              <span>📌</span> <span>Ghim &amp; Xiên</span>
+            </button>
+            <button onclick="filterPuzzles('special')" id="puzCat_special" class="btn-kid px-3.5 py-1.5 rounded-2xl font-black text-xs sm:text-sm bg-white hover:bg-emerald-50 text-slate-700 border-2 border-emerald-200 shadow-sm flex items-center gap-1.5">
+              <span>🛡️</span> <span>Phong Cấp &amp; Giải Nguy</span>
+            </button>
+          </div>
+          <div id="puzzleSolvedCounter" class="px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-900 border-2 border-emerald-400 font-black text-xs sm:text-sm shadow-sm shrink-0">
+            🏆 Đã giải: 0 / 10
+          </div>
+        </div>
+
+        <!-- Danh sách nút chọn từng thế cờ -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none" id="puzzleSelectorBar"></div>
+      </div>
+
+      <!-- 2 Cột: Bàn Cờ Thế (Trái) & Khung Trò Chuyện Học Cờ (Phải) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        
+        <!-- Cột Trái: Bàn Cờ Thế Gỗ Staunton -->
+        <div class="lg:col-span-7 flex flex-col items-center">
+          <div class="wooden-board-frame relative w-full max-w-[490px]">
+            <!-- Thanh Header Thế Cờ -->
+            <div class="bg-[#18130E]/95 text-white px-3 sm:px-4 py-2 flex items-center justify-between border-b border-[#5A351D] shadow-inner gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-lg sm:text-xl shrink-0">🧩</span>
+                <span id="puzzleTitleBar" class="font-black text-xs sm:text-sm text-amber-300 truncate">Thế 1: Nụ Hôn Tử Thần</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span id="puzzleCatBadge" class="px-2 py-0.5 rounded-full bg-rose-500/90 text-white font-black text-[10px] sm:text-xs">Chiếu Hết 1 Nước</span>
+                <span id="puzzleDiffBadge" class="px-2 py-0.5 rounded-full bg-amber-400 text-amber-950 font-black text-[10px] sm:text-xs">⭐</span>
+              </div>
+            </div>
+
+            <!-- Tọa độ & 64 Ô Cờ Thế -->
+            <div class="p-2 sm:p-2.5">
+              <div class="grid grid-cols-8 text-center text-[10px] sm:text-xs font-black text-amber-200/90 pb-1 px-3 select-none">
+                <span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span>
+              </div>
+              <div class="flex items-center">
+                <div class="flex flex-col justify-around h-full text-[10px] sm:text-xs font-black text-amber-200/90 pr-1.5 select-none py-2">
+                  <span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span>
+                </div>
+                <div class="chess-grid theme-chesscom flex-1 aspect-square rounded-xl overflow-hidden border-2 border-[#5C3217] shadow-inner" id="puzzleChessboard"></div>
+                <div class="flex flex-col justify-around h-full text-[10px] sm:text-xs font-black text-amber-200/90 pl-1.5 select-none py-2">
+                  <span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span>
+                </div>
+              </div>
+              <div class="grid grid-cols-8 text-center text-[10px] sm:text-xs font-black text-amber-200/90 pt-1 px-3 select-none">
+                <span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span>
+              </div>
+            </div>
+
+            <!-- Thanh Chân Bàn Cờ Thế -->
+            <div class="bg-[#18130E]/95 text-white px-3 py-2 flex flex-wrap items-center justify-between gap-2 border-t border-[#5A351D]">
+              <span id="puzzleStatusText" class="text-xs font-black text-amber-200 flex-1 min-w-[140px]">
+                ⚪ Lượt bé (Quân Trắng) tìm nước hay nhất!
+              </span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="showPuzzleHint()" class="px-2.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-black text-xs shadow-sm transition active:scale-95" title="Hiện gợi ý nước đi và giải thích">
+                  💡 Gợi Ý
+                </button>
+                <button onclick="resetCurrentPuzzle()" class="px-2.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-amber-950 font-black text-xs shadow-sm transition active:scale-95" title="Xếp lại thế cờ này">
+                  🔄 Xếp Lại
+                </button>
+                <button onclick="nextPuzzle()" class="px-2.5 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-black text-xs shadow-sm transition active:scale-95" title="Sang thế cờ tiếp theo">
+                  ➡️ Thế Tiếp
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cột Phải: Trợ Lý Trò Chuyện Học Cờ (Hỏi Đáp & Giọng Nói) -->
+        <div class="lg:col-span-5 flex flex-col gap-3">
+          <div class="bg-gradient-to-b from-[#FFFDF7] to-[#FDF4E3] rounded-[28px] border-4 border-amber-300 shadow-[0_12px_28px_rgba(0,0,0,0.12)] p-3.5 sm:p-4 flex flex-col">
+            
+            <!-- Header Cô Giáo Cờ Vua -->
+            <div class="flex items-center justify-between gap-2 pb-3 border-b-2 border-amber-200/80 mb-3">
+              <div class="flex items-center gap-2.5">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-b from-amber-300 to-orange-400 border-2 border-amber-600 flex items-center justify-center text-2xl shadow-sm shrink-0">
+                  🐰
+                </div>
+                <div>
+                  <h4 class="text-base sm:text-lg font-black text-slate-800 leading-tight">Cô Thỏ Trò Chuyện Cờ Vua</h4>
+                  <p id="tutorVoiceStatus" class="text-[11px] font-extrabold text-emerald-700">
+                    💬 Hỏi cô bằng Micro hoặc gõ chữ bên dưới nhé!
+                  </p>
+                </div>
+              </div>
+              <button onclick="toggleMute(); syncPuzzleVoiceBtn()" id="puzzleVoiceBtn" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border-2 border-amber-300 font-black text-xs shrink-0 transition" title="Bật hoặc tắt giọng đọc VieNeu-TTS">
+                🔇 Tắt Tiếng
+              </button>
+            </div>
+
+            <!-- Khung Tin Nhắn Hội Thoại -->
+            <div id="tutorChatLog" class="h-[260px] sm:h-[300px] overflow-y-auto space-y-2.5 p-2.5 bg-white/90 rounded-2xl border-2 border-amber-200 shadow-inner mb-3 scroll-smooth">
+              <!-- Tin nhắn render động bằng JS -->
+            </div>
+
+            <!-- Các nút hỏi nhanh 1 chạm cho bé -->
+            <div class="mb-2.5">
+              <p class="text-[11px] font-black text-amber-800 uppercase tracking-wide mb-1.5">🗣️ Bé bấm để hỏi chuyện nhanh:</p>
+              <div class="flex flex-wrap gap-1.5">
+                <button onclick="askTutorQuick('Thế cờ này đánh sao ạ?')" class="px-2.5 py-1 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 font-bold text-xs transition active:scale-95">
+                  🧩 Thế này đánh sao?
+                </button>
+                <button onclick="askTutorQuick('Cho con xin gợi ý với!')" class="px-2.5 py-1 rounded-full bg-emerald-100 hover:bg-emerald-200 text-emerald-950 border border-emerald-300 font-bold text-xs transition active:scale-95">
+                  💡 Gợi ý cho con
+                </button>
+                <button onclick="askTutorQuick('Vì sao nước này lại thắng?')" class="px-2.5 py-1 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-950 border border-sky-300 font-bold text-xs transition active:scale-95">
+                  🤔 Giải thích mẹo hay
+                </button>
+                <button onclick="askTutorQuick('Quân nào mạnh nhất bàn cờ?')" class="px-2.5 py-1 rounded-full bg-purple-100 hover:bg-purple-200 text-purple-950 border border-purple-300 font-bold text-xs transition active:scale-95">
+                  👑 Quân nào mạnh nhất?
+                </button>
+                <button onclick="askTutorQuick('Nhập thành là gì ạ?')" class="px-2.5 py-1 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-950 border border-rose-300 font-bold text-xs transition active:scale-95">
+                  🏰 Nhập thành là gì?
+                </button>
+              </div>
+            </div>
+
+            <!-- Thanh Nhập & Nút Nói Micro (Speech Recognition vi-VN) -->
+            <div class="flex items-center gap-1.5">
+              <button onclick="toggleTutorVoiceMic()" id="tutorMicBtn" class="btn-kid px-3 py-2 rounded-2xl bg-gradient-to-b from-rose-500 to-rose-600 hover:from-rose-400 hover:to-rose-500 text-white font-black text-xs sm:text-sm border border-rose-400 shadow-sm flex items-center gap-1 shrink-0" title="Bấm để nói chuyện với cô bằng giọng nói">
+                <span>🎤</span> <span id="tutorMicLabel">Nói</span>
+              </button>
+              <input id="tutorChatInput" type="text" placeholder="Hỏi cô bất cứ điều gì về cờ..." onkeydown="if(event.key==='Enter') sendTutorChat()" class="flex-1 min-w-0 px-3 py-2.5 rounded-2xl bg-white border-2 border-amber-300 focus:border-amber-500 focus:outline-none text-xs sm:text-sm font-bold text-slate-800 placeholder:text-slate-400"/>
+              <button onclick="sendTutorChat()" class="btn-kid px-3.5 py-2 rounded-2xl bg-gradient-to-b from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-black text-xs sm:text-sm border border-sky-400 shadow-sm shrink-0">
+                Gửi 💬
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
     <!-- ==================== PHẦN 4: ĐỐ VUI THẦN ĐỒNG (QUIZ) ==================== -->
     <section id="quizSection" class="tab-content max-w-4xl mx-auto px-4 py-4 hidden">
       <div class="text-center mb-6">
@@ -1346,7 +1622,17 @@
       'ma_intro': 'audio/ma_intro.wav',
       'tuong_intro': 'audio/tuong_intro.wav',
       'hau_intro': 'audio/hau_intro.wav',
-      'vua_intro': 'audio/vua_intro.wav'
+      'vua_intro': 'audio/vua_intro.wav',
+      'puzzle_mode_welcome': 'audio/puzzle_mode_welcome.wav',
+      'puzzle_mate1_win': 'audio/puzzle_mate1_win.wav',
+      'puzzle_fork_win': 'audio/puzzle_fork_win.wav',
+      'puzzle_pin_win': 'audio/puzzle_pin_win.wav',
+      'puzzle_promote_win': 'audio/puzzle_promote_win.wav',
+      'puzzle_defense_win': 'audio/puzzle_defense_win.wav',
+      'puzzle_try_again': 'audio/puzzle_try_again.wav',
+      'puzzle_hint_voice': 'audio/puzzle_hint_voice.wav',
+      'talk_intro': 'audio/talk_intro.wav',
+      'talk_tactics': 'audio/talk_tactics.wav'
     };
 
     function initAudio() {
@@ -1364,9 +1650,9 @@
       if (btn) {
         btn.innerText = isMuted ? '🔇' : '🔊';
         btn.title = isMuted ? 'Bật giọng đọc VieNeu-TTS (Hiện đang tắt)' : 'Tắt giọng đọc (Hiện đang bật)';
-        btn.className = isMuted 
-          ? 'w-11 h-11 rounded-2xl bg-slate-100 hover:bg-amber-100 border-2 border-slate-300 flex items-center justify-center text-xl transition shadow-kid-sm active:translate-y-1'
-          : 'w-11 h-11 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 flex items-center justify-center text-xl transition shadow-kid-sm active:translate-y-1';
+        btn.className = isMuted
+          ? 'w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-blue-950/70 hover:bg-blue-900 text-slate-300 border border-blue-400/30 flex items-center justify-center text-sm shadow-sm transition active:scale-95'
+          : 'w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-amber-400 hover:bg-amber-300 text-amber-950 border border-amber-200 flex items-center justify-center text-sm shadow-sm transition active:scale-95';
       }
 
       const indicator = document.getElementById('voiceIndicator');
@@ -1379,6 +1665,8 @@
           indicator.innerText = '🔊 VieNeu-TTS: Đang bật';
         }
       }
+
+      if (typeof syncPuzzleVoiceBtn === 'function') syncPuzzleVoiceBtn();
 
       if (isMuted && currentAudioObj) {
         currentAudioObj.pause();
@@ -1896,7 +2184,8 @@
         if (info) {
           document.getElementById('selectedPieceName').innerText = info.name;
           document.getElementById('selectedPieceDesc').innerText = guidance ? guidance.text : info.desc;
-          document.getElementById('selectedPieceIcon').innerHTML = getPieceSvg(clickedPiece);
+          const iconEl = document.getElementById('selectedPieceIcon');
+          if (iconEl) iconEl.innerHTML = getPieceSvg(clickedPiece);
 
           // Gợi ý nước đi khi chạm vào quân cờ
           const captureMove = gameState.validMoves.find(m => m.isCapture);
@@ -1930,7 +2219,8 @@
         if (guidance && info) {
           document.getElementById('selectedPieceName').innerText = info.name;
           document.getElementById('selectedPieceDesc').innerText = guidance.text;
-          document.getElementById('selectedPieceIcon').innerHTML = getPieceSvg(clickedPiece);
+          const iconEl = document.getElementById('selectedPieceIcon');
+          if (iconEl) iconEl.innerHTML = getPieceSvg(clickedPiece);
           const opponentHint = `👉 Đây là ${info.name} của máy! Bé hãy chạm vào một bạn quân Trắng của mình để đi cờ nhé!`;
           document.getElementById('coachingHint').innerText = opponentHint;
           const arenaHint = document.getElementById('arenaCoachingHint');
@@ -2892,6 +3182,8 @@
       document.getElementById('gameVictoryModal').classList.add('hidden');
       if (document.getElementById('fullboardSection') && !document.getElementById('fullboardSection').classList.contains('hidden')) {
         resetFullChessGame();
+      } else if (document.getElementById('puzzlesSection') && !document.getElementById('puzzlesSection').classList.contains('hidden')) {
+        nextPuzzle();
       }
     }
 
@@ -2904,6 +3196,7 @@
 
       const sectionMap = {
         'fullboard': 'fullboardSection',
+        'puzzles': 'puzzlesSection',
         'lessons': 'lessonsSection',
         'levels': 'levelsSection',
         'quiz': 'quizSection'
@@ -2914,22 +3207,36 @@
       if (targetSec) targetSec.classList.remove('hidden');
 
       // Cập nhật trạng thái các nút trên Header
-      const activeClass = 'btn-kid bg-gradient-to-b from-amber-300 to-amber-500 text-amber-950 font-black px-4 py-1.5 rounded-full shadow-[0_4px_12px_rgba(245,158,11,0.4)] border border-amber-200 flex items-center gap-1.5 text-xs sm:text-sm';
-      const inactiveClass = 'btn-kid bg-blue-950/70 hover:bg-blue-900/90 text-blue-100 hover:text-white font-bold px-3.5 py-1.5 rounded-full border border-blue-400/30 transition flex items-center gap-1.5 text-xs sm:text-sm';
-      const purpleInactive = 'btn-kid bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold px-3.5 py-1.5 rounded-full border border-purple-300/40 shadow-sm transition flex items-center gap-1.5 text-xs sm:text-sm';
+      const activeClass = 'btn-kid bg-gradient-to-b from-amber-300 to-amber-500 text-amber-950 font-black px-3.5 py-1.5 rounded-full shadow-[0_4px_12px_rgba(245,158,11,0.4)] border border-amber-200 flex items-center gap-1.5 text-xs sm:text-sm';
+      const inactiveClass = 'btn-kid bg-blue-950/70 hover:bg-blue-900/90 text-blue-100 hover:text-white font-bold px-3 py-1.5 rounded-full border border-blue-400/30 transition flex items-center gap-1.5 text-xs sm:text-sm';
+      const orangeInactive = 'btn-kid bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white font-bold px-3 py-1.5 rounded-full border border-amber-300/60 shadow-sm transition flex items-center gap-1.5 text-xs sm:text-sm';
+      const purpleInactive = 'btn-kid bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold px-3 py-1.5 rounded-full border border-purple-300/40 shadow-sm transition flex items-center gap-1.5 text-xs sm:text-sm';
 
       const btnHome = document.getElementById('tabBtnHome');
       const btnBoard = document.getElementById('tabBtnFullboard');
+      const btnPuzzles = document.getElementById('tabBtnPuzzles');
       const btnLessons = document.getElementById('tabBtnLessons');
       const btnLevels = document.getElementById('tabBtnLevels');
 
       if (btnHome) btnHome.className = (tabKey === 'fullboard') ? activeClass : inactiveClass;
       if (btnBoard) btnBoard.className = (tabKey === 'fullboard') ? activeClass : inactiveClass;
+      if (btnPuzzles) btnPuzzles.className = (tabKey === 'puzzles') ? activeClass : orangeInactive;
       if (btnLessons) btnLessons.className = (tabKey === 'lessons') ? activeClass : inactiveClass;
       if (btnLevels) btnLevels.className = (tabKey === 'levels') ? activeClass : purpleInactive;
 
+      // Mobile tab buttons
+      ['fullboard', 'puzzles', 'lessons', 'levels'].forEach(k => {
+        const mb = document.getElementById('mobTabBtn_' + k);
+        if (!mb) return;
+        mb.className = (tabKey === k)
+          ? 'px-3 py-1 rounded-full bg-amber-400 text-amber-950 font-black text-xs whitespace-nowrap shrink-0 shadow-sm'
+          : 'px-3 py-1 rounded-full bg-blue-900/80 text-blue-100 font-bold text-xs whitespace-nowrap shrink-0 border border-blue-400/30';
+      });
+
       if (tabKey === 'fullboard') {
         renderFullChessboard();
+      } else if (tabKey === 'puzzles') {
+        initPuzzleMode();
       } else if (tabKey === 'levels') {
         loadLevel(currentLevelIndex);
       } else if (tabKey === 'quiz') {
@@ -3677,6 +3984,687 @@
     }
 
     /* =========================================================================
+       5B. PHÒNG CỜ THẾ & TRÒ CHUYỆN CÙNG CÔ GIÁO CỜ VUA (PUZZLES + VOICE CHAT)
+       ========================================================================= */
+    const CHESS_PUZZLES = [
+      {
+        id: 1,
+        title: 'Thế 1: Nụ Hôn Tử Thần (Chiếu Hết 4 Nước)',
+        category: 'mate1',
+        categoryLabel: 'Chiếu Hết 1 Nước',
+        stars: 1,
+        pieces: { 'e8':'k', 'd8':'q', 'f8':'b', 'd7':'p', 'e7':'p', 'f7':'p', 'h5':'Q', 'c4':'B', 'e1':'K' },
+        solution: { from: 'h5', to: 'f7' },
+        intro: 'Chào bé! Thế cờ kinh điển: Hậu Trắng (h5) và Tượng Trắng (c4) đang cùng ngắm vào ô yếu f7! Bé hãy đi 1 nước để CHIẾU HẾT Vua Đen ngay lập tức!',
+        hint: 'Hãy chạm vào Nữ Hoàng Hậu ở ô h5, rồi lao xuống ăn bạn Tốt Đen ở ô f7! Nhờ có Tượng Trắng ở c4 bảo vệ từ xa nên Vua Đen không dám ăn Hậu đâu!',
+        winTitle: 'CHIẾU HẾT TUYỆT ĐỈNH! 💋👑',
+        winExplain: 'Xuất sắc! Đây gọi là đòn "Nụ Hôn Tử Thần"! Hậu ăn Tốt f7 chiếu thẳng mặt Vua Đen. Vua Đen không ăn được Hậu vì có Tượng ở c4 bảo vệ, và bị đồng đội vây kín hết đường chạy!',
+        winAudioKey: 'puzzle_mate1_win'
+      },
+      {
+        id: 2,
+        title: 'Thế 2: Xe Hàng Đáy Bất Ngờ',
+        category: 'mate1',
+        categoryLabel: 'Chiếu Hết 1 Nước',
+        stars: 1,
+        pieces: { 'g8':'k', 'f7':'p', 'g7':'p', 'h7':'p', 'c5':'r', 'd1':'R', 'g1':'K', 'f2':'P', 'g2':'P', 'h2':'P' },
+        solution: { from: 'd1', to: 'd8' },
+        intro: 'Vua Đen đang núp sau 3 bạn Tốt f7, g7, h7 nhưng quên mất hàng số 8 trống trơn! Bé hãy dùng Xe Trắng d1 tung đòn chiếu hết hàng đáy nhé!',
+        hint: 'Hàng số 8 đang không có ai canh giữ! Bé hãy phóng Xe Trắng ở d1 thẳng tuột lên ô d8 để khóa chặt Vua Đen!',
+        winTitle: 'CHIẾU HẾT HÀNG ĐÁY! 🏰💥',
+        winExplain: 'Quá hay! Xe Trắng lên d8 chiếu Vua Đen. Vì 3 bạn Tốt Đen f7, g7, h7 đứng chắn hết cửa thoát phía trước nên Vua Đen bị mắc kẹt hoàn toàn!',
+        winAudioKey: 'puzzle_mate1_win'
+      },
+      {
+        id: 3,
+        title: 'Thế 3: Tuyệt Chiêu Chiếu Hết Thắt Cổ',
+        category: 'mate1',
+        categoryLabel: 'Chiếu Hết 1 Nước',
+        stars: 2,
+        pieces: { 'h8':'k', 'g8':'r', 'g7':'p', 'h7':'p', 'e5':'N', 'g1':'K' },
+        solution: { from: 'e5', to: 'f7' },
+        intro: 'Thế cờ cực kỳ kỳ diệu! Vua Đen đứng trong góc h8 bị chính Xe và Tốt nhà mình vây kín. Chỉ cần 1 cú nhảy chữ L của Mã Trắng e5 là thắng!',
+        hint: 'Mã có siêu năng lực nhảy chữ L không bị quân nào cản! Từ ô e5, bé hãy nhảy Mã lên ô f7 để chiếu hết Vua Đen ở góc h8!',
+        winTitle: 'CHIẾU HẾT THẮT CỔ! 🐴✨',
+        winExplain: 'Đỉnh cao chiến thuật! Mã nhảy vào f7 chiếu Vua h8. Vì Xe g8 và Tốt g7, h7 đứng chật cứng xung quanh nên Vua Đen không có 1 ô nào để thở luôn!',
+        winAudioKey: 'puzzle_mate1_win'
+      },
+      {
+        id: 4,
+        title: 'Thế 4: Hai Xe Lăn Bánh Khóa Vua',
+        category: 'mate1',
+        categoryLabel: 'Chiếu Hết 1 Nước',
+        stars: 1,
+        pieces: { 'a5':'k', 'b2':'R', 'c1':'R', 'e1':'K' },
+        solution: { from: 'c1', to: 'a1' },
+        intro: 'Hai bạn Xe Trắng phối hợp ăn ý như hai đường ray tàu hỏa! Xe b2 đã khóa chặt cột b, bé hãy đưa Xe c1 ra cột a để chiếu hết Vua Đen nhé!',
+        hint: 'Cột b đã có Xe b2 canh gác không cho Vua Đen bước sang. Bé hãy lướt Xe c1 sang ô a1 để khóa nốt cột a!',
+        winTitle: 'HAI XE LĂN BÁNH THÀNH CÔNG! 🚂👑',
+        winExplain: 'Chuẩn không cần chỉnh! Kỹ thuật "Hai Xe Lăn Bánh" (Ladder Mate) giúp ép Vua đối thủ ra mép bàn cờ và chiếu hết cực kỳ dễ dàng!',
+        winAudioKey: 'puzzle_mate1_win'
+      },
+      {
+        id: 5,
+        title: 'Thế 5: Mã Nhảy Bắt Đôi Vua & Hậu',
+        category: 'fork',
+        categoryLabel: 'Đòn Bắt Đôi',
+        stars: 2,
+        pieces: { 'e8':'k', 'a8':'q', 'b7':'p', 'd7':'p', 'f7':'p', 'b5':'N', 'e1':'K' },
+        solution: { from: 'b5', to: 'c7' },
+        intro: 'Đây là "Đòn Bắt Đôi Hoàng Gia" nổi tiếng nhất của bạn Mã! Bé hãy tìm 1 ô nhảy để Mã Trắng b5 vừa CHIẾU Vua Đen (e8), vừa nhắm ăn Hậu Đen (a8)!',
+        hint: 'Hãy nhìn ô c7! Từ c7, Mã Trắng nhảy chữ L tới cả e8 (chiếu Vua) lẫn a8 (ăn Hậu). Đen bắt buộc phải chạy Vua và mất Hậu 9 điểm!',
+        winTitle: 'ĐÒN BẮT ĐÔI HOÀNG GIA! ⚡🐴',
+        winExplain: 'Siêu đẳng! Mã nhảy lên c7 chiếu Vua Đen và tấn công luôn Hậu Đen a8. Theo luật, Đen bắt buộc phải lo cứu Vua trước, nên nước sau bé sẽ ăn gọn Hậu Đen!',
+        winAudioKey: 'puzzle_fork_win'
+      },
+      {
+        id: 6,
+        title: 'Thế 6: Tốt Nhỏ Nhắn Bắt Đôi Hai Tướng',
+        category: 'fork',
+        categoryLabel: 'Đòn Bắt Đôi',
+        stars: 1,
+        pieces: { 'g8':'k', 'c5':'r', 'e5':'n', 'd2':'P', 'g1':'K' },
+        solution: { from: 'd2', to: 'd4' },
+        intro: 'Đừng coi thường bạn Tốt chỉ có 1 điểm nhé! Từ vạch xuất phát d2, Tốt có thể nhảy 2 ô để lập công lớn bắt đôi cả Xe Đen c5 và Mã Đen e5 cùng lúc!',
+        hint: 'Tốt ở hàng xuất phát d2 được phép nhảy thẳng 2 ô lên d4! Từ d4, Tốt chĩa 2 mũi kiếm chéo lên c5 (Xe) và e5 (Mã)!',
+        winTitle: 'TỐT DŨNG CẢM BẮT ĐÔI! 🛡️⚡',
+        winExplain: 'Hoan hô bạn Tốt! Bước nhảy 2 ô lên d4 giúp Tốt tấn công cùng lúc cả Xe Đen và Mã Đen. Đen chỉ cứu được 1 quân và chắc chắn mất quân kia!',
+        winAudioKey: 'puzzle_fork_win'
+      },
+      {
+        id: 7,
+        title: 'Thế 7: Đòn Xiên Xe Bắt Hậu Đen',
+        category: 'pin',
+        categoryLabel: 'Ghim & Xiên',
+        stars: 2,
+        pieces: { 'c8':'k', 'h8':'q', 'b7':'p', 'd7':'p', 'a1':'R', 'g1':'K' },
+        solution: { from: 'a1', to: 'a8' },
+        intro: 'Vua Đen (c8) và Hậu Đen (h8) đang đứng thẳng hàng trên hàng số 8! Bé hãy dùng Xe Trắng a1 tung "Đòn Xiên" chiếu Vua để bắt gọn Hậu đứng phía sau!',
+        hint: 'Hãy phóng Xe Trắng a1 thẳng lên góc a8 để chiếu Vua Đen c8! Khi Vua Đen né xuống c7, Hậu Đen h8 phía sau sẽ không còn ai che chắn!',
+        winTitle: 'ĐÒN XIÊN THẦN SẦU! 📌🏰',
+        winExplain: 'Tuyệt vời! "Đòn Xiên" (Skewer) giống như xiên thịt nướng vậy: chiếu Vua đứng trước, ép Vua phải né sang một bên để ăn quân Hậu quý giá đứng ngay phía sau!',
+        winAudioKey: 'puzzle_pin_win'
+      },
+      {
+        id: 8,
+        title: 'Thế 8: Đòn Ghim Tượng Khóa Cứng Hậu',
+        category: 'pin',
+        categoryLabel: 'Ghim & Xiên',
+        stars: 2,
+        pieces: { 'g8':'k', 'f7':'q', 'g7':'p', 'h7':'p', 'd1':'B', 'a2':'P', 'g1':'K' },
+        solution: { from: 'd1', to: 'b3' },
+        intro: 'Hậu Đen f7 và Vua Đen g8 đang nằm trên cùng một đường chéo! Bé hãy đưa Tượng Trắng d1 ra ghim chặt Hậu Đen vào Vua để Đen không thể chạy thoát!',
+        hint: 'Hãy trượt Tượng d1 chéo sang trái lên ô b3 (có Tốt a2 bảo vệ)! Khi đó Hậu f7 bị khóa cứng không được phép rời đường chéo kẻo hở Vua g8!',
+        winTitle: 'ĐÒN GHIM TUYỆT ĐỐI! 📌🧙',
+        winExplain: 'Thông minh quá! Tượng đứng ở b3 ghim Hậu f7 vào Vua g8 (Đòn Ghim Tuyệt Đối). Nếu Hậu Đen ăn Tượng b3 thì Tốt a2 của bé sẽ ăn lại Hậu 9 điểm ngay!',
+        winAudioKey: 'puzzle_pin_win'
+      },
+      {
+        id: 9,
+        title: 'Thế 9: Tốt Vượt Ngục Phong Hậu Chiếu Hết',
+        category: 'special',
+        categoryLabel: 'Phong Cấp & Giải Nguy',
+        stars: 2,
+        pieces: { 'g8':'k', 'f7':'p', 'g7':'p', 'h7':'p', 'a5':'r', 'd7':'P', 'g1':'K' },
+        solution: { from: 'd7', to: 'd8' },
+        intro: 'Bạn Tốt Trắng ở d7 chỉ còn cách vạch đích đúng 1 bước chân! Hãy đẩy Tốt tiến lên biến hình thành Nữ Hoàng Hậu và CHIẾU HẾT Vua Đen ngay lập tức!',
+        hint: 'Đẩy Tốt d7 tiến thẳng 1 ô lên d8! Ngay khi chạm hàng số 8, Tốt biến thành Hậu và chiếu hết Vua Đen ở g8!',
+        winTitle: 'PHONG HẬU CHIẾU HẾT! 👑🌟',
+        winExplain: 'Quá rực rỡ! Phép thuật Phong Cấp biến Tốt 1 điểm thành Hậu 9 điểm trên hàng số 8, khóa chặt Vua Đen không kịp trở tay!',
+        winAudioKey: 'puzzle_promote_win'
+      },
+      {
+        id: 10,
+        title: 'Thế 10: Cứu Vua Thoát Chiếu & Phản Đòn',
+        category: 'special',
+        categoryLabel: 'Phong Cấp & Giải Nguy',
+        stars: 3,
+        pieces: { 'e8':'k', 'h4':'q', 'e1':'K', 'd2':'P', 'e2':'P', 'g2':'P', 'h2':'P' },
+        solution: { from: 'g2', to: 'g3' },
+        altHints: {
+          'e1-d1': 'Vua chạy sang d1 cũng thoát chiếu nhưng sẽ mất quyền Nhập Thành đấy! Có nước đẩy Tốt vừa che cho Vua vừa đuổi đánh Hậu Đen hay hơn nhiều!',
+          'e1-f1': 'Vua chạy sang f1 cũng thoát chiếu nhưng mất quyền Nhập Thành! Bé hãy thử đẩy bạn Tốt đứng chắn đường chiếu và tấn công lại Hậu Đen nhé!'
+        },
+        intro: 'BÁO ĐỘNG! Hậu Đen ở h4 đang chiếu xiên vào Vua Trắng e1! Thay vì chạy Vua làm mất quyền Nhập Thành, bé hãy tìm nước vừa CHẮN CHIẾU vừa ĐUỔI ĐÁNH Hậu Đen!',
+        hint: 'Nhìn đường chéo từ h4 tới e1 đi qua ô g3! Nếu bé đẩy Tốt g2 lên g3 (có Tốt h2 bảo vệ phía sau), Tốt sẽ chặn đứng đòn chiếu VÀ dọa ăn Hậu Đen h4!',
+        winTitle: 'PHÒNG THỦ PHẢN CÔNG ĐỈNH CAO! 🛡️⚔️',
+        winExplain: 'Quá xuất sắc! Nước g2-g3 vừa chặn đường chiếu bảo vệ Vua e1, vừa tấn công ngược lại Hậu Đen h4. Vua vẫn giữ nguyên quyền Nhập Thành an toàn!',
+        winAudioKey: 'puzzle_defense_win'
+      }
+    ];
+
+    let activePuzzleCategory = 'all';
+    let currentPuzzleIndex = 0;
+    let puzzleState = {
+      board: [],
+      selected: null,
+      validMoves: [],
+      solved: false,
+      hintFrom: null,
+      hintTo: null
+    };
+    let solvedPuzzleIds = new Set();
+    try {
+      const savedPuz = localStorage.getItem('chesskid_solved_puzzles');
+      if (savedPuz) solvedPuzzleIds = new Set(JSON.parse(savedPuz));
+    } catch (e) {}
+
+    let puzzleModeInitialized = false;
+    let tutorSpeechRecognition = null;
+    let isTutorListening = false;
+
+    function coordToRC(coord) {
+      return { r: 8 - parseInt(coord[1], 10), c: coord.charCodeAt(0) - 97 };
+    }
+    function rcToCoord(r, c) {
+      return String.fromCharCode(97 + c) + String(8 - r);
+    }
+
+    function getPuzzleLegalMoves(r, c, board) {
+      const piece = board[r][c];
+      if (!piece || !isWhite(piece)) return [];
+      // Tạm thời bỏ qua nhập thành trong thế cờ bằng cách không cho Vua castling nếu không ở e1
+      const rawMoves = generateLegalMoves(r, c, board, null).filter(m => !m.isCastle);
+      return rawMoves.filter(m => {
+        const sim = board.map(row => [...row]);
+        sim[m.r][m.c] = piece;
+        sim[r][c] = '';
+        if (piece === 'P' && m.r === 0) sim[m.r][m.c] = 'Q';
+        return !isKingInCheck('w', sim);
+      });
+    }
+
+    function initPuzzleMode() {
+      syncPuzzleVoiceBtn();
+      if (!puzzleModeInitialized) {
+        puzzleModeInitialized = true;
+        loadPuzzle(0);
+        addTutorMessage('tutor', 'Chào hiệp sĩ nhí! Cô là Cô Thỏ Trò Chuyện đây 🐰✨. Bé hãy giải các thế cờ bên trái, hoặc bấm Micro 🎤 "Nói" / gõ câu hỏi để trò chuyện cùng cô nhé!', 'puzzle_mode_welcome');
+      } else {
+        renderPuzzleSelector();
+        renderPuzzleBoard();
+      }
+    }
+
+    function syncPuzzleVoiceBtn() {
+      const btn = document.getElementById('puzzleVoiceBtn');
+      if (!btn) return;
+      if (isMuted) {
+        btn.innerText = '🔇 Đang tắt tiếng';
+        btn.className = 'px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-amber-100 text-slate-700 border-2 border-slate-300 font-black text-xs shrink-0 transition';
+      } else {
+        btn.innerText = '🔊 Đang bật tiếng';
+        btn.className = 'px-2.5 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border-2 border-emerald-400 font-black text-xs shrink-0 transition';
+      }
+    }
+
+    function filterPuzzles(cat) {
+      playSfx('pop');
+      activePuzzleCategory = cat;
+      ['all', 'mate1', 'fork', 'pin', 'special'].forEach(c => {
+        const btn = document.getElementById('puzCat_' + c);
+        if (!btn) return;
+        btn.className = (c === cat)
+          ? 'btn-kid px-3.5 py-1.5 rounded-2xl font-black text-xs sm:text-sm bg-gradient-to-b from-amber-300 to-amber-500 text-amber-950 border-2 border-amber-600 shadow-kid-sm flex items-center gap-1.5 scale-105'
+          : 'btn-kid px-3.5 py-1.5 rounded-2xl font-black text-xs sm:text-sm bg-white hover:bg-amber-50 text-slate-700 border-2 border-amber-200 shadow-sm flex items-center gap-1.5';
+      });
+      renderPuzzleSelector();
+      const filtered = CHESS_PUZZLES.filter(p => cat === 'all' || p.category === cat);
+      if (filtered.length > 0 && cat !== 'all' && CHESS_PUZZLES[currentPuzzleIndex].category !== cat) {
+        loadPuzzle(CHESS_PUZZLES.indexOf(filtered[0]));
+      }
+    }
+
+    function renderPuzzleSelector() {
+      const bar = document.getElementById('puzzleSelectorBar');
+      const counter = document.getElementById('puzzleSolvedCounter');
+      if (counter) counter.innerText = `🏆 Đã giải: ${solvedPuzzleIds.size} / ${CHESS_PUZZLES.length}`;
+      if (!bar) return;
+
+      const list = CHESS_PUZZLES.map((p, idx) => ({ p, idx }))
+        .filter(item => activePuzzleCategory === 'all' || item.p.category === activePuzzleCategory);
+
+      bar.innerHTML = list.map(({ p, idx }) => {
+        const isCurrent = idx === currentPuzzleIndex;
+        const isSolved = solvedPuzzleIds.has(p.id);
+        return `
+          <button onclick="loadPuzzle(${idx})" class="btn-kid px-3 py-1.5 rounded-2xl font-black text-xs whitespace-nowrap flex items-center gap-1.5 border-2 transition-all shadow-sm shrink-0 ${
+            isCurrent
+              ? 'bg-gradient-to-b from-amber-300 to-amber-500 text-amber-950 border-amber-600 ring-2 ring-amber-300 scale-105'
+              : (isSolved ? 'bg-emerald-50 text-emerald-900 border-emerald-300 hover:bg-emerald-100' : 'bg-white text-slate-700 border-amber-200 hover:bg-amber-50')
+          }">
+            <span>${isSolved ? '✅' : '🧩'}</span>
+            <span>Thế ${p.id}</span>
+            <span class="text-[10px] opacity-80">${'⭐'.repeat(p.stars)}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function loadPuzzle(idx) {
+      if (idx < 0 || idx >= CHESS_PUZZLES.length) idx = 0;
+      currentPuzzleIndex = idx;
+      const puz = CHESS_PUZZLES[idx];
+
+      const board = Array.from({ length: 8 }, () => Array(8).fill(''));
+      Object.entries(puz.pieces).forEach(([coord, code]) => {
+        const { r, c } = coordToRC(coord);
+        board[r][c] = code;
+      });
+
+      puzzleState = {
+        board,
+        selected: null,
+        validMoves: [],
+        solved: false,
+        hintFrom: null,
+        hintTo: null
+      };
+
+      const titleEl = document.getElementById('puzzleTitleBar');
+      const catEl = document.getElementById('puzzleCatBadge');
+      const diffEl = document.getElementById('puzzleDiffBadge');
+      const statusEl = document.getElementById('puzzleStatusText');
+      if (titleEl) titleEl.innerText = puz.title;
+      if (catEl) catEl.innerText = puz.categoryLabel;
+      if (diffEl) diffEl.innerText = '⭐'.repeat(puz.stars);
+      if (statusEl) statusEl.innerText = '⚪ Lượt bé (Quân Trắng) tìm nước cờ xuất sắc nhất!';
+
+      renderPuzzleSelector();
+      renderPuzzleBoard();
+
+      if (puzzleModeInitialized) {
+        addTutorMessage('tutor', `🧩 **${puz.title}**: ${puz.intro}`, null, false);
+      }
+    }
+
+    function resetCurrentPuzzle() {
+      playSfx('pop');
+      loadPuzzle(currentPuzzleIndex);
+    }
+
+    function nextPuzzle() {
+      playSfx('pop');
+      const list = CHESS_PUZZLES.map((p, idx) => ({ p, idx }))
+        .filter(item => activePuzzleCategory === 'all' || item.p.category === activePuzzleCategory);
+      const pos = list.findIndex(item => item.idx === currentPuzzleIndex);
+      const nextItem = list[(pos + 1) % list.length];
+      loadPuzzle(nextItem ? nextItem.idx : 0);
+    }
+
+    function showPuzzleHint() {
+      playSfx('ding');
+      const puz = CHESS_PUZZLES[currentPuzzleIndex];
+      puzzleState.hintFrom = coordToRC(puz.solution.from);
+      puzzleState.hintTo = coordToRC(puz.solution.to);
+      renderPuzzleBoard();
+      addTutorMessage('tutor', `💡 **Gợi ý cho bé:** ${puz.hint}`, 'puzzle_hint_voice', true);
+    }
+
+    function renderPuzzleBoard() {
+      const boardEl = document.getElementById('puzzleChessboard');
+      if (!boardEl) return;
+      boardEl.innerHTML = '';
+
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const cell = document.createElement('div');
+          const isLight = (r + c) % 2 === 0;
+          cell.className = `chess-cell ${isLight ? 'light' : 'dark'}`;
+
+          const piece = puzzleState.board[r][c];
+          const isSelected = puzzleState.selected && puzzleState.selected.r === r && puzzleState.selected.c === c;
+          const validMove = puzzleState.validMoves.find(m => m.r === r && m.c === c);
+
+          if (isSelected) cell.classList.add('selected');
+          if (puzzleState.hintFrom && puzzleState.hintFrom.r === r && puzzleState.hintFrom.c === c) {
+            cell.classList.add('puzzle-hint-from');
+          }
+          if (puzzleState.hintTo && puzzleState.hintTo.r === r && puzzleState.hintTo.c === c) {
+            cell.classList.add('puzzle-hint-to');
+          }
+          if (validMove) {
+            cell.classList.add(validMove.isCapture ? 'highlight-capture' : 'highlight');
+          }
+
+          if (c === 0) {
+            const rl = document.createElement('span');
+            rl.className = 'coord-label coord-rank';
+            rl.innerText = 8 - r;
+            cell.appendChild(rl);
+          }
+          if (r === 7) {
+            const fl = document.createElement('span');
+            fl.className = 'coord-label coord-file';
+            fl.innerText = String.fromCharCode(97 + c);
+            cell.appendChild(fl);
+          }
+
+          if (piece) {
+            cell.innerHTML += getPieceSvg(piece);
+          }
+
+          cell.onclick = () => handlePuzzleCellClick(r, c);
+          boardEl.appendChild(cell);
+        }
+      }
+    }
+
+    function handlePuzzleCellClick(r, c) {
+      if (puzzleState.solved) return;
+      const puz = CHESS_PUZZLES[currentPuzzleIndex];
+      const clickedPiece = puzzleState.board[r][c];
+      const validMove = puzzleState.validMoves.find(m => m.r === r && m.c === c);
+
+      if (validMove && puzzleState.selected) {
+        const fromCoord = rcToCoord(puzzleState.selected.r, puzzleState.selected.c);
+        const toCoord = rcToCoord(r, c);
+        const movingPiece = puzzleState.board[puzzleState.selected.r][puzzleState.selected.c];
+
+        // Thực hiện nước đi trên bàn cờ thế
+        puzzleState.board[r][c] = (movingPiece === 'P' && r === 0) ? 'Q' : movingPiece;
+        puzzleState.board[puzzleState.selected.r][puzzleState.selected.c] = '';
+        puzzleState.selected = null;
+        puzzleState.validMoves = [];
+        puzzleState.hintFrom = null;
+        puzzleState.hintTo = null;
+
+        if (fromCoord === puz.solution.from && toCoord === puz.solution.to) {
+          // GIẢI ĐÚNG THẾ CỜ!
+          puzzleState.solved = true;
+          solvedPuzzleIds.add(puz.id);
+          try { localStorage.setItem('chesskid_solved_puzzles', JSON.stringify([...solvedPuzzleIds])); } catch (e) {}
+
+          playSfx('fanfare', true);
+          triggerConfetti();
+          renderPuzzleSelector();
+          renderPuzzleBoard();
+
+          const statusEl = document.getElementById('puzzleStatusText');
+          if (statusEl) statusEl.innerText = `🏆 ${puz.winTitle}`;
+
+          addTutorMessage('tutor', `🎉 **${puz.winTitle}** ${puz.winExplain}`, puz.winAudioKey, true);
+
+          setTimeout(() => {
+            document.getElementById('victoryModalEmoji').innerText = '🧩🏆🎉';
+            document.getElementById('victoryModalTitle').innerText = puz.winTitle;
+            document.getElementById('victoryModalMessage').innerText = puz.winExplain;
+            document.getElementById('gameVictoryModal').classList.remove('hidden');
+          }, 500);
+        } else {
+          // ĐI CHƯA ĐÚNG NƯỚC HAY NHẤT
+          playSfx('check');
+          renderPuzzleBoard();
+          const altKey = `${fromCoord}-${toCoord}`;
+          const wrongMsg = (puz.altHints && puz.altHints[altKey])
+            ? puz.altHints[altKey]
+            : `🤔 Nước ${fromCoord.toUpperCase()} ➔ ${toCoord.toUpperCase()} chưa phải nước hay nhất rồi! Bàn cờ sẽ xếp lại để bé thử nước khác hoặc bấm "💡 Gợi Ý" nhé!`;
+
+          const statusEl = document.getElementById('puzzleStatusText');
+          if (statusEl) statusEl.innerText = '🤔 Chưa đúng thế thắng! Đang xếp lại để bé thử lại...';
+          addTutorMessage('tutor', wrongMsg, 'puzzle_try_again', false);
+
+          setTimeout(() => {
+            if (!puzzleState.solved) {
+              const board = Array.from({ length: 8 }, () => Array(8).fill(''));
+              Object.entries(puz.pieces).forEach(([coord, code]) => {
+                const pos = coordToRC(coord);
+                board[pos.r][pos.c] = code;
+              });
+              puzzleState.board = board;
+              puzzleState.selected = null;
+              puzzleState.validMoves = [];
+              if (statusEl) statusEl.innerText = '⚪ Lượt bé (Quân Trắng) thử lại nước mới nhé!';
+              renderPuzzleBoard();
+            }
+          }, 1150);
+        }
+        return;
+      }
+
+      if (clickedPiece && isWhite(clickedPiece)) {
+        playSfx('pop');
+        puzzleState.selected = { r, c };
+        puzzleState.validMoves = getPuzzleLegalMoves(r, c, puzzleState.board);
+        renderPuzzleBoard();
+        return;
+      }
+
+      puzzleState.selected = null;
+      puzzleState.validMoves = [];
+      renderPuzzleBoard();
+    }
+
+    // ==================== HỆ THỐNG TRÒ CHUYỆN CÙNG BÉ (CHAT + VOICE RECOGNITION + VIENEU-TTS) ====================
+    function addTutorMessage(sender, text, audioKey = null, speakNow = false) {
+      const log = document.getElementById('tutorChatLog');
+      if (!log) return;
+
+      const safeText = text
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/\*\*(.*?)\*\*/g, '<strong class="text-amber-900 font-black">$1</strong>');
+
+      const bubble = document.createElement('div');
+      if (sender === 'kid') {
+        bubble.className = 'flex justify-end';
+        bubble.innerHTML = `
+          <div class="max-w-[85%] bg-gradient-to-br from-sky-500 to-blue-600 text-white px-3.5 py-2 rounded-2xl rounded-br-sm text-xs sm:text-sm font-bold shadow-sm">
+            ${safeText}
+          </div>
+        `;
+      } else {
+        bubble.className = 'flex items-start gap-2';
+        const encodedText = encodeURIComponent(text.replace(/\*\*/g, ''));
+        const safeAudioKey = audioKey ? `'${audioKey}'` : 'null';
+        bubble.innerHTML = `
+          <div class="w-7 h-7 rounded-full bg-amber-200 border border-amber-400 flex items-center justify-center text-sm shrink-0 mt-0.5">🐰</div>
+          <div class="max-w-[85%] bg-amber-50 border border-amber-300 text-slate-800 px-3 py-2 rounded-2xl rounded-tl-sm text-xs sm:text-sm font-bold shadow-sm leading-relaxed">
+            <div>${safeText}</div>
+            <button onclick="speakVieNeu(decodeURIComponent('${encodedText}'), ${safeAudioKey}, true)" class="mt-1 inline-flex items-center gap-1 text-[11px] font-black text-sky-700 hover:text-sky-900 bg-white px-2 py-0.5 rounded-full border border-sky-200 shadow-sm">
+              <span>🔊</span> <span>Nghe cô đọc</span>
+            </button>
+          </div>
+        `;
+      }
+
+      log.appendChild(bubble);
+      log.scrollTop = log.scrollHeight;
+
+      if (sender === 'tutor' && speakNow) {
+        speakVieNeu(text.replace(/\*\*/g, ''), audioKey, false);
+      }
+    }
+
+    function askTutorQuick(question) {
+      const input = document.getElementById('tutorChatInput');
+      if (input) input.value = question;
+      sendTutorChat();
+    }
+
+    function sendTutorChat() {
+      const input = document.getElementById('tutorChatInput');
+      if (!input) return;
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+
+      playSfx('pop');
+      addTutorMessage('kid', text);
+
+      const reply = generateTutorReply(text);
+      setTimeout(() => {
+        addTutorMessage('tutor', reply.text, reply.audioKey, true);
+      }, 220);
+    }
+
+    function generateTutorReply(raw) {
+      const q = raw.toLowerCase();
+      const puz = CHESS_PUZZLES[currentPuzzleIndex];
+
+      // 1. Hỏi về thế cờ hiện tại / xin gợi ý
+      if (q.includes('gợi ý') || q.includes('chỉ') || q.includes('giúp') || q.includes('khó') || q.includes('đáp án')) {
+        puzzleState.hintFrom = coordToRC(puz.solution.from);
+        puzzleState.hintTo = coordToRC(puz.solution.to);
+        renderPuzzleBoard();
+        return {
+          text: `💡 Cô đã tô sáng ô gợi ý trên bàn cờ rồi đó! **${puz.hint}**`,
+          audioKey: 'puzzle_hint_voice'
+        };
+      }
+      if (q.includes('thế') || q.includes('này') || q.includes('đánh sao') || q.includes('làm sao') || q.includes('đi đâu')) {
+        return {
+          text: `🧩 Ở **${puz.title}**: ${puz.intro} Nếu bé chưa tìm ra, cứ bấm nút "💡 Gợi Ý" nhé!`,
+          audioKey: 'talk_intro'
+        };
+      }
+      if (q.includes('vì sao') || q.includes('tại sao') || q.includes('giải thích') || q.includes('mẹo') || q.includes('chiến thuật')) {
+        return {
+          text: `🎯 **Bí quyết của thế cờ này:** ${puz.winExplain}`,
+          audioKey: 'talk_tactics'
+        };
+      }
+
+      // 2. Hỏi cách đi & sức mạnh từng quân cờ
+      if (q.includes('mạnh nhất') || q.includes('hậu') || q.includes('nữ hoàng')) {
+        return {
+          text: '👸 **Nữ Hoàng Hậu (9 điểm)** là quân mạnh nhất trên bàn cờ! Hậu kết hợp sức mạnh của cả Xe và Tượng, đi thẳng, ngang và chéo bao nhiêu ô tùy thích!',
+          audioKey: 'hau_intro'
+        };
+      }
+      if (q.includes('tốt') || q.includes('chốt') || q.includes('phong cấp') || q.includes('biến hình')) {
+        return {
+          text: '🛡️ **Bạn Tốt (1 điểm)**: Ở vạch xuất phát được bước 1 hoặc 2 ô, sau đó bước từng ô một và **ăn chéo 1 ô**. Khi đi tới hàng cuối bàn cờ, Tốt biến hình thành Nữ Hoàng Hậu đấy!',
+          audioKey: 'tot_intro'
+        };
+      }
+      if (q.includes('mã') || q.includes('ngựa')) {
+        return {
+          text: '🐴 **Bạn Mã (3 điểm)** đi theo hình chữ L (2 ô thẳng + 1 ô ngang) và là quân DUY NHẤT có siêu năng lực nhảy qua đầu các quân khác!',
+          audioKey: 'ma_intro'
+        };
+      }
+      if (q.includes('xe')) {
+        return {
+          text: '🏰 **Bạn Xe (5 điểm)** phóng thẳng tắp theo hàng ngang và cột dọc bao nhiêu ô cũng được! Hai Xe kết hợp với nhau cực kỳ lợi hại!',
+          audioKey: 'xe_intro'
+        };
+      }
+      if (q.includes('tượng')) {
+        return {
+          text: '🧙 **Bạn Tượng (3 điểm)** trượt ván trên các đường chéo! Tượng đứng ở ô màu nào thì suốt đời chỉ đi trên các ô cùng màu đó thôi!',
+          audioKey: 'tuong_intro'
+        };
+      }
+      if (q.includes('vua') || q.includes('chiếu hết')) {
+        return {
+          text: '🤴 **Đức Vua (Vô Giá)** đi từng ô một theo mọi hướng. Khi Vua bị chiếu mà không thể **Chạy - Chắn - Chém**, đó là **CHIẾU HẾT** và ván cờ kết thúc thắng lợi!',
+          audioKey: 'vua_intro'
+        };
+      }
+
+      // 3. Hỏi luật đặc biệt & mẹo chơi
+      if (q.includes('nhập thành')) {
+        return {
+          text: '🏰 **Nhập Thành** là phép thuật duy nhất đi 2 quân cùng lúc: Vua bước 2 ô về phía Xe, còn Xe nhảy qua đầu Vua để đưa Vua vào góc thành an toàn!',
+          audioKey: 'castling_rule'
+        };
+      }
+      if (q.includes('qua đường')) {
+        return {
+          text: '⚡ **Bắt Tốt Qua Đường**: Khi Tốt đối thủ nhảy vọt 2 ô đứng ngay ngang hàng với Tốt của bé, bé được phép ăn chéo qua ngay ở lượt kế tiếp!',
+          audioKey: 'en_passant_rule'
+        };
+      }
+      if (q.includes('điểm') || q.includes('giá trị')) {
+        return {
+          text: '💎 **Bảng điểm quân cờ**: Tốt = 1 điểm, Mã = 3 điểm, Tượng = 3 điểm, Xe = 5 điểm, Hậu = 9 điểm, còn Đức Vua là Vô Giá!',
+          audioKey: 'piece_values'
+        };
+      }
+      if (q.includes('xếp') || q.includes('bàn cờ') || q.includes('góc')) {
+        return {
+          text: '⬜ **Cách xếp bàn cờ chuẩn**: Ô góc dưới bên phải luôn là **Ô Trắng**. Hậu Trắng đứng ô trắng (d1), Hậu Đen đứng ô đen (d8) nhé bé!',
+          audioKey: 'setup_rule'
+        };
+      }
+      if (q.includes('bắt đôi') || q.includes('đòn ghim') || q.includes('xiên') || q.includes('thắng nhanh') || q.includes('mẹo')) {
+        return {
+          text: '🌟 **4 Bí quyết đánh cờ giỏi**: 1) Chiếm 4 ô trung tâm d4-e4-d5-e5. 2) Đưa Mã & Tượng ra sớm. 3) Nhập Thành bảo vệ Vua. 4) Luôn để ý đòn Bắt Đôi và Chiếu Hết!',
+          audioKey: 'talk_tactics'
+        };
+      }
+      if (q.includes('chào') || q.includes('hello') || q.includes('hi') || q.includes('cô')) {
+        return {
+          text: '🐰 Chào hiệp sĩ nhí đáng yêu! Cô Thỏ luôn sẵn sàng trò chuyện và giúp bé giải mọi thế cờ. Bé muốn hỏi về quân cờ nào hoặc xin gợi ý thế cờ không?',
+          audioKey: 'talk_intro'
+        };
+      }
+
+      // Mặc định thân thiện, khích lệ bé hỏi đúng chủ đề
+      return {
+        text: `🐰 Câu hỏi thú vị quá! Với thế cờ hiện tại (**${puz.title}**), bé hãy chú ý tìm nước giúp quân Trắng chiếu hết hoặc bắt quân mạnh nhé. Bé có thể hỏi cô về: **gợi ý thế cờ**, **cách đi Tốt/Mã/Tượng/Xe/Hậu/Vua**, **Nhập Thành**, hoặc **mẹo thắng nhanh**!`,
+        audioKey: 'talk_intro'
+      };
+    }
+
+    function toggleTutorVoiceMic() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const micBtn = document.getElementById('tutorMicBtn');
+      const micLabel = document.getElementById('tutorMicLabel');
+      const statusEl = document.getElementById('tutorVoiceStatus');
+
+      if (!SpeechRec) {
+        addTutorMessage('tutor', '🎤 Trình duyệt này chưa hỗ trợ Micro nhận giọng nói tiếng Việt (khuyên dùng Chrome/Edge trên máy tính hoặc điện thoại). Bé hãy gõ câu hỏi vào ô bên dưới hoặc bấm các nút hỏi nhanh nhé!', 'talk_intro', false);
+        return;
+      }
+
+      if (isTutorListening && tutorSpeechRecognition) {
+        tutorSpeechRecognition.stop();
+        return;
+      }
+
+      try {
+        tutorSpeechRecognition = new SpeechRec();
+        tutorSpeechRecognition.lang = 'vi-VN';
+        tutorSpeechRecognition.interimResults = false;
+        tutorSpeechRecognition.maxAlternatives = 1;
+
+        tutorSpeechRecognition.onstart = () => {
+          isTutorListening = true;
+          if (micBtn) micBtn.classList.add('mic-listening');
+          if (micLabel) micLabel.innerText = 'Đang nghe...';
+          if (statusEl) statusEl.innerText = '🎙️ Cô đang lắng nghe bé nói bằng tiếng Việt...';
+        };
+
+        tutorSpeechRecognition.onresult = (event) => {
+          const transcript = event.results[0][0].transcript;
+          const input = document.getElementById('tutorChatInput');
+          if (input) input.value = transcript;
+          sendTutorChat();
+        };
+
+        tutorSpeechRecognition.onerror = (err) => {
+          isTutorListening = false;
+          if (micBtn) micBtn.classList.remove('mic-listening');
+          if (micLabel) micLabel.innerText = 'Nói';
+          if (statusEl) statusEl.innerText = '💬 Chưa nghe rõ hoặc chưa cấp quyền Micro — bé thử gõ chữ nhé!';
+          console.log('Speech recognition error:', err.error);
+        };
+
+        tutorSpeechRecognition.onend = () => {
+          isTutorListening = false;
+          if (micBtn) micBtn.classList.remove('mic-listening');
+          if (micLabel) micLabel.innerText = 'Nói';
+          if (statusEl) statusEl.innerText = '💬 Hỏi cô bằng Micro hoặc gõ chữ bên dưới nhé!';
+        };
+
+        tutorSpeechRecognition.start();
+      } catch (e) {
+        console.warn('Mic error:', e);
+      }
+    }
+
+    /* =========================================================================
        6. ĐỐ VUI THẦN ĐỒNG (QUIZ)
        ========================================================================= */
     const QUIZ_LIST = [
@@ -3800,6 +4788,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       renderFullChessboard();
       updateAiDifficultyUI();
+      updateSoundUI();
     });
   </script>
 </body>
