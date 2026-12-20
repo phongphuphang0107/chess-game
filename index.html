@@ -405,6 +405,38 @@
       z-index: 25;
       pointer-events: none;
     }
+    /* Ô Nhập Thành nổi bật cho người chơi (g1 / c1) */
+    .chess-cell.highlight-castle {
+      background-color: #CCFBF1 !important;
+      outline: 3px solid #0D9488 !important;
+      outline-offset: -3px;
+      animation: pulseSoft 1.2s infinite ease-in-out;
+      z-index: 16;
+    }
+    .chess-cell.highlight-castle::before {
+      content: '🏰';
+      position: absolute;
+      font-size: 19px;
+      z-index: 19;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.35));
+    }
+    .chess-cell.highlight-castle::after {
+      content: 'NHẬP THÀNH';
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0F766E;
+      color: #fff;
+      font-size: 7px;
+      font-weight: 900;
+      padding: 1px 3px;
+      border-radius: 4px;
+      white-space: nowrap;
+      z-index: 24;
+      pointer-events: none;
+    }
     @keyframes micPulse {
       0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65); }
       50% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
@@ -699,19 +731,22 @@
             </span>
           </div>
 
-          <!-- 4 Nút Lựa Chọn Cấp Độ Trí Tuệ: DỄ - VỪA - KHÓ - CAO THỦ -->
+          <!-- 5 Nút Lựa Chọn Cấp Độ Trí Tuệ: DỄ - VỪA - KHÓ - CAO THỦ - SIÊU CAO THỦ -->
           <div class="flex flex-wrap items-center gap-1.5 bg-amber-200/60 p-1.5 rounded-2xl border-2 border-amber-400 shadow-inner">
-            <button id="diffBtn_easy" onclick="setAiDifficulty('easy')" class="btn-kid px-3.5 py-1.5 rounded-xl font-black text-xs sm:text-sm transition flex items-center gap-1.5" title="Chế độ Dễ: Bé mới tập chơi">
+            <button id="diffBtn_easy" onclick="setAiDifficulty('easy')" class="btn-kid px-3 py-1.5 rounded-xl font-black text-xs sm:text-sm transition flex items-center gap-1" title="Chế độ Dễ: Bé mới tập chơi">
               <span>🐣</span> <span>Dễ</span>
             </button>
-            <button id="diffBtn_medium" onclick="setAiDifficulty('medium')" class="btn-kid px-3.5 py-1.5 rounded-xl font-black text-xs sm:text-sm transition flex items-center gap-1.5" title="Chế độ Vừa: Hiệp sĩ cẩn thận">
+            <button id="diffBtn_medium" onclick="setAiDifficulty('medium')" class="btn-kid px-3 py-1.5 rounded-xl font-black text-xs sm:text-sm transition flex items-center gap-1" title="Chế độ Vừa: Hiệp sĩ cẩn thận">
               <span>⚔️</span> <span>Vừa</span>
             </button>
-            <button id="diffBtn_hard" onclick="setAiDifficulty('hard')" class="btn-kid px-3.5 py-1.5 rounded-xl font-black text-xs sm:text-sm transition flex items-center gap-1.5" title="Chế độ Khó: Kiện tướng">
+            <button id="diffBtn_hard" onclick="setAiDifficulty('hard')" class="btn-kid px-3 py-1.5 rounded-xl font-black text-xs sm:text-sm transition flex items-center gap-1" title="Chế độ Khó: Kiện tướng">
               <span>👥</span> <span>Khó</span>
             </button>
-            <button id="diffBtn_master" onclick="setAiDifficulty('master')" class="btn-kid px-3.5 py-1.5 rounded-xl font-black text-xs sm:text-sm transition flex items-center gap-1.5" title="Chế độ Cao Thủ: Đại kiện tướng Minimax">
+            <button id="diffBtn_master" onclick="setAiDifficulty('master')" class="btn-kid px-3 py-1.5 rounded-xl font-black text-xs sm:text-sm transition flex items-center gap-1" title="Chế độ Cao Thủ: Đại kiện tướng">
               <span>👑</span> <span>Cao Thủ</span>
+            </button>
+            <button id="diffBtn_grandmaster" onclick="setAiDifficulty('grandmaster')" class="btn-kid px-3 py-1.5 rounded-xl font-black text-xs sm:text-sm transition flex items-center gap-1" title="Chế độ Siêu Cao Thủ: Cực khó, có sách khai cuộc, Quiescence & tính sâu 4-5 nước">
+              <span>🔥</span> <span>Siêu Cao Thủ</span>
             </button>
           </div>
         </div>
@@ -737,7 +772,13 @@
                 🚨 CHIẾU!
               </div>
             </div>
-            <div class="flex items-center gap-1.5">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button id="fsCastleKingside" onclick="performPlayerCastle('kingside')" class="hidden btn-kid px-2.5 py-1 rounded-xl bg-teal-400 hover:bg-teal-300 text-teal-950 font-black text-xs border border-teal-200 shadow-sm" title="Nhập thành ngắn (Vua e1-g1, Xe h1-f1)">
+                🏰 O-O
+              </button>
+              <button id="fsCastleQueenside" onclick="performPlayerCastle('queenside')" class="hidden btn-kid px-2.5 py-1 rounded-xl bg-teal-400 hover:bg-teal-300 text-teal-950 font-black text-xs border border-teal-200 shadow-sm" title="Nhập thành dài (Vua e1-c1, Xe a1-d1)">
+                🏰 O-O-O
+              </button>
               <button onclick="undoMove()" class="btn-kid px-2.5 py-1 rounded-xl bg-sky-200 hover:bg-sky-300 text-sky-950 font-black text-xs border border-sky-400" title="Đi lại">
                 ↩️ Đi lại
               </button>
@@ -808,16 +849,25 @@
               </div>
             </div>
 
-            <!-- Thanh Dưới: Quân Trắng (Bạn) & Trạng thái -->
-            <div class="bg-[#18130E]/95 text-white px-3 sm:px-4 py-2 flex items-center justify-between border-t border-[#5A351D] shadow-inner">
+            <!-- Thanh Dưới: Quân Trắng (Bạn), Nút Nhập Thành nhanh & Trạng thái -->
+            <div class="bg-[#18130E]/95 text-white px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2 border-t border-[#5A351D] shadow-inner">
               <div class="flex items-center gap-2">
                 <span class="text-xl">👤</span>
                 <span class="font-black text-xs sm:text-sm tracking-wide text-amber-300">Quân Trắng (Bạn)</span>
                 <!-- Hàng quân Trắng đã bắt được -->
                 <div id="whiteCapturedBar" class="flex items-center gap-1 text-base sm:text-lg min-h-[24px] ml-2 overflow-x-auto"></div>
               </div>
-              <div id="checkAlertBadge" class="hidden px-2.5 py-0.5 rounded-xl bg-rose-500 text-white font-black text-xs animate-wiggle shadow-sm">
-                🚨 CHIẾU!
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <!-- Nút Nhập Thành nhanh cho Người Chơi (hiện tự động khi đủ điều kiện) -->
+                <button id="btnCastleKingside" onclick="performPlayerCastle('kingside')" class="hidden px-2.5 py-1 rounded-xl bg-gradient-to-b from-teal-400 to-emerald-500 hover:from-teal-300 hover:to-emerald-400 text-emerald-950 font-black text-[11px] sm:text-xs border border-teal-200 shadow-sm transition active:scale-95" title="Nhập thành ngắn (Vua e1 sang g1, Xe h1 sang f1)">
+                  🏰 Nhập Thành Ngắn (O-O)
+                </button>
+                <button id="btnCastleQueenside" onclick="performPlayerCastle('queenside')" class="hidden px-2.5 py-1 rounded-xl bg-gradient-to-b from-cyan-400 to-teal-500 hover:from-cyan-300 hover:to-teal-400 text-teal-950 font-black text-[11px] sm:text-xs border border-cyan-200 shadow-sm transition active:scale-95" title="Nhập thành dài (Vua e1 sang c1, Xe a1 sang d1)">
+                  🏰 Nhập Thành Dài (O-O-O)
+                </button>
+                <div id="checkAlertBadge" class="hidden px-2.5 py-0.5 rounded-xl bg-rose-500 text-white font-black text-xs animate-wiggle shadow-sm">
+                  🚨 CHIẾU!
+                </div>
               </div>
             </div>
 
@@ -2120,9 +2170,11 @@
             cell.classList.add('center-highlight');
           }
 
-          // Gợi ý nước đi: ô ăn quân viền đỏ, ô đi thường chấm vàng
+          // Gợi ý nước đi: ô nhập thành 🏰, ô ăn quân viền đỏ, ô đi thường chấm vàng
           if (validMove) {
-            if (validMove.isCapture) {
+            if (validMove.isCastle) {
+              cell.classList.add('highlight-castle');  // Ô Nhập Thành nổi bật 🏰
+            } else if (validMove.isCapture) {
               cell.classList.add('highlight-capture'); // Vòng đỏ xung điện + nhãn 🎯 ĂN!
             } else {
               cell.classList.add('highlight');         // Chấm vàng tiêu chuẩn
@@ -2154,6 +2206,39 @@
 
       updateCapturedBars();
       syncArenaBadges();
+      updatePlayerCastleUI();
+    }
+
+    // Kiểm tra và cập nhật nút Nhập Thành nhanh cho Người Chơi (Quân Trắng)
+    function updatePlayerCastleUI() {
+      const btnK = document.getElementById('btnCastleKingside');
+      const btnQ = document.getElementById('btnCastleQueenside');
+      const fsK = document.getElementById('fsCastleKingside');
+      const fsQ = document.getElementById('fsCastleQueenside');
+
+      const canShow = !gameState.isGameOver && !isAiThinking && gameState.turn === 'w' && gameState.board[7][4] === 'K';
+      let canOO = false;
+      let canOOO = false;
+      if (canShow) {
+        const kingMoves = generateLegalMoves(7, 4);
+        canOO = kingMoves.some(m => m.isCastle && m.c === 6);
+        canOOO = kingMoves.some(m => m.isCastle && m.c === 2);
+      }
+
+      if (btnK) btnK.classList.toggle('hidden', !canOO);
+      if (btnQ) btnQ.classList.toggle('hidden', !canOOO);
+      if (fsK) fsK.classList.toggle('hidden', !canOO);
+      if (fsQ) fsQ.classList.toggle('hidden', !canOOO);
+    }
+
+    // Người chơi bấm nút Nhập Thành trực tiếp
+    function performPlayerCastle(side) {
+      if (isAiThinking || gameState.isGameOver || gameState.turn !== 'w') return;
+      const kingMoves = generateLegalMoves(7, 4);
+      const targetCol = side === 'kingside' ? 6 : 2;
+      const castleMove = kingMoves.find(m => m.isCastle && m.c === targetCol);
+      if (!castleMove) return;
+      executeMove({ r: 7, c: 4 }, { r: 7, c: targetCol }, castleMove);
     }
 
     function handleFullCellClick(r, c) {
@@ -2172,6 +2257,21 @@
         return;
       }
 
+      // 1B. Hỗ trợ Nhập Thành kiểu Chess.com: đang chọn Vua và chạm thẳng vào quân Xe cùng hàng!
+      if (gameState.selectedSquare) {
+        const selPiece = gameState.board[gameState.selectedSquare.r][gameState.selectedSquare.c];
+        const expectedRow = gameState.turn === 'w' ? 7 : 0;
+        const expectedRook = gameState.turn === 'w' ? 'R' : 'r';
+        if ((selPiece === 'K' || selPiece === 'k') && gameState.selectedSquare.r === expectedRow && gameState.selectedSquare.c === 4 && r === expectedRow && clickedPiece === expectedRook) {
+          const targetCol = c === 7 ? 6 : (c === 0 ? 2 : -1);
+          const castleMove = gameState.validMoves.find(m => m.isCastle && m.c === targetCol);
+          if (castleMove) {
+            executeMove(gameState.selectedSquare, { r: expectedRow, c: targetCol }, castleMove);
+            return;
+          }
+        }
+      }
+
       // 2. Chạm vào quân cờ cùng phe với lượt hiện tại ➔ CHỌN QUÂN
       if (clickedPiece && ((gameState.turn === 'w' && isWhite(clickedPiece)) || (gameState.turn === 'b' && isBlack(clickedPiece)))) {
         gameState.selectedSquare = { r, c };
@@ -2187,10 +2287,13 @@
           const iconEl = document.getElementById('selectedPieceIcon');
           if (iconEl) iconEl.innerHTML = getPieceSvg(clickedPiece);
 
-          // Gợi ý nước đi khi chạm vào quân cờ
+          // Gợi ý nước đi khi chạm vào quân cờ (ưu tiên báo Nhập Thành hoặc Ăn cờ)
+          const castleOptions = gameState.validMoves.filter(m => m.isCastle);
           const captureMove = gameState.validMoves.find(m => m.isCapture);
           let hintMsg = `✨ ${info.name}: Bé chạm vào ô chấm vàng để đi nhé!`;
-          if (captureMove) {
+          if (castleOptions.length > 0 && (clickedPiece === 'K' || clickedPiece === 'k')) {
+            hintMsg = `🏰 Phép thuật Nhập Thành đã sẵn sàng! Bé hãy chạm vào ô 🏰 (NHẬP THÀNH), chạm vào Xe hoặc bấm nút "🏰 Nhập Thành" bên dưới bàn cờ!`;
+          } else if (captureMove) {
             const enemyCode = gameState.board[captureMove.r][captureMove.c];
             const enemyInfo = PIECE_NAMES[enemyCode] || { name: 'quân Đen' };
             const coordName = `${String.fromCharCode(97 + captureMove.c)}${8 - captureMove.r}`;
@@ -2251,36 +2354,30 @@
       return null;
     }
 
-    // KIỂM TRA ĐỨC VUA CÓ ĐANG BỊ CHIẾU TƯỚNG KHÔNG
-    function isKingInCheck(color, board = gameState.board) {
-      const kingPos = findKing(color, board);
-      if (!kingPos) return false;
-      const { r: kr, c: kc } = kingPos;
-
-      // 1. Mã đối phương (Knight)
+    // KIỂM TRA 1 Ô CỜ CÓ ĐANG BỊ QUÂN ĐỐI PHƯƠNG TẤN CÔNG KHÔNG
+    function isSquareAttacked(kr, kc, attackerColor, board = gameState.board) {
+      // 1. Mã đối phương
       const knightOffsets = [
         [-2, -1], [-2, 1], [-1, -2], [-1, 2],
         [1, -2], [1, 2], [2, -1], [2, 1]
       ];
-      const enemyKnight = color === 'w' ? 'n' : 'N';
+      const enemyKnight = attackerColor === 'b' ? 'n' : 'N';
       for (const [dr, dc] of knightOffsets) {
         const nr = kr + dr, nc = kc + dc;
-        if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
-          if (board[nr][nc] === enemyKnight) return true;
-        }
+        if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8 && board[nr][nc] === enemyKnight) return true;
       }
 
-      // 2. Tốt đối phương (Pawn)
-      const pawnRow = color === 'w' ? kr - 1 : kr + 1;
-      const enemyPawn = color === 'w' ? 'p' : 'P';
+      // 2. Tốt đối phương (Tốt đen ở hàng trên đánh xuống kr+1? Không, Tốt đen ở (kr-1) tấn công xuống (kr)!)
+      const pawnRow = attackerColor === 'b' ? kr - 1 : kr + 1;
+      const enemyPawn = attackerColor === 'b' ? 'p' : 'P';
       if (pawnRow >= 0 && pawnRow < 8) {
         if (kc - 1 >= 0 && board[pawnRow][kc - 1] === enemyPawn) return true;
         if (kc + 1 < 8 && board[pawnRow][kc + 1] === enemyPawn) return true;
       }
 
       // 3. Đường thẳng (Xe & Hậu)
-      const enemyRook = color === 'w' ? 'r' : 'R';
-      const enemyQueen = color === 'w' ? 'q' : 'Q';
+      const enemyRook = attackerColor === 'b' ? 'r' : 'R';
+      const enemyQueen = attackerColor === 'b' ? 'q' : 'Q';
       const straightDirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];
       for (const [dr, dc] of straightDirs) {
         let nr = kr + dr, nc = kc + dc;
@@ -2295,7 +2392,7 @@
       }
 
       // 4. Đường chéo (Tượng & Hậu)
-      const enemyBishop = color === 'w' ? 'b' : 'B';
+      const enemyBishop = attackerColor === 'b' ? 'b' : 'B';
       const diagDirs = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
       for (const [dr, dc] of diagDirs) {
         let nr = kr + dr, nc = kc + dc;
@@ -2309,19 +2406,24 @@
         }
       }
 
-      // 5. Vua đối phương cạnh bên (King adjacent)
-      const enemyKing = color === 'w' ? 'k' : 'K';
+      // 5. Vua đối phương cạnh bên
+      const enemyKing = attackerColor === 'b' ? 'k' : 'K';
       for (let dr = -1; dr <= 1; dr++) {
         for (let dc = -1; dc <= 1; dc++) {
           if (dr === 0 && dc === 0) continue;
           const nr = kr + dr, nc = kc + dc;
-          if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
-            if (board[nr][nc] === enemyKing) return true;
-          }
+          if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8 && board[nr][nc] === enemyKing) return true;
         }
       }
 
       return false;
+    }
+
+    // KIỂM TRA ĐỨC VUA CÓ ĐANG BỊ CHIẾU TƯỚNG KHÔNG
+    function isKingInCheck(color, board = gameState.board) {
+      const kingPos = findKing(color, board);
+      if (!kingPos) return false;
+      return isSquareAttacked(kingPos.r, kingPos.c, color === 'w' ? 'b' : 'w', board);
     }
 
     function executeMove(from, to, moveDetails) {
@@ -2365,9 +2467,11 @@
         if (to.c === 6) {
           gameState.board[to.r][5] = gameState.board[to.r][7];
           gameState.board[to.r][7] = '';
+          gameState.hasMoved[to.r === 7 ? 'R_h1' : 'r_h8'] = true;
         } else if (to.c === 2) {
           gameState.board[to.r][3] = gameState.board[to.r][0];
           gameState.board[to.r][0] = '';
+          gameState.hasMoved[to.r === 7 ? 'R_a1' : 'r_a8'] = true;
         }
       }
 
@@ -2487,11 +2591,20 @@
         turnBadge.className = 'bg-gradient-to-b from-amber-300 to-amber-400 text-amber-950 font-black px-3.5 sm:px-4 py-2 rounded-full border-2 border-amber-500 shadow-sm flex items-center gap-1.5 text-xs sm:text-sm';
         turnBadge.innerHTML = '<span>👑</span> <span>Lượt bé: Quân Trắng</span>';
         if (!isCurrentInCheck) {
-          document.getElementById('coachingHint').innerText = '👉 Đến lượt bé đi quân Trắng rồi! Hãy chạm vào một bạn cờ để đi tiếp nhé!';
+          document.getElementById('coachingHint').innerText = (moveDetails && moveDetails.isCastle)
+            ? '🏰 Cờ Đen vừa Nhập Thành! Đến lượt bé đi quân Trắng rồi!'
+            : '👉 Đến lượt bé đi quân Trắng rồi! Hãy chạm vào một bạn cờ để đi tiếp nhé!';
         }
       } else {
         turnBadge.className = 'bg-slate-800 text-slate-100 font-black px-3.5 sm:px-4 py-2 rounded-full border-2 border-slate-700 shadow-sm flex items-center gap-1.5 text-xs sm:text-sm';
         turnBadge.innerHTML = '<span>⚫</span> <span>Lượt đi: Quân Đen</span>';
+        if (moveDetails && moveDetails.isCastle) {
+          playSfx('fanfare');
+          document.getElementById('coachingHint').innerText = '🏰 Tuyệt vời! Bé vừa thực hiện phép thuật Nhập Thành đưa Vua vào cung điện an toàn!';
+          const arenaHint = document.getElementById('arenaCoachingHint');
+          if (arenaHint) arenaHint.innerText = '🏰 Bé vừa Nhập Thành thành công!';
+          speakVieNeu('Hoan hô! Bé vừa thực hiện phép thuật Nhập Thành đưa Đức Vua vào cung điện an toàn!', 'castling_rule', false);
+        }
       }
 
       renderFullChessboard();
@@ -2505,7 +2618,7 @@
     /* =========================================================================
        THIẾT LẬP ĐỘ KHÓ & BỘ NÃO AI CỜ ĐEN (MINIMAX + PIECE-SQUARE TABLES)
        ========================================================================= */
-    let aiDifficulty = 'medium'; // 'easy' | 'medium' | 'hard' | 'master'
+    let aiDifficulty = 'medium'; // 'easy' | 'medium' | 'hard' | 'master' | 'grandmaster'
 
     const DIFFICULTY_CONFIG = {
       'easy': {
@@ -2529,8 +2642,14 @@
       'master': {
         name: 'Cao Thủ',
         emoji: '👑',
-        desc: '👑 Cao Thủ - Đại kiện tướng: Tấn công & phòng thủ chuẩn xác, Minimax PST đỉnh cao!',
+        desc: '👑 Cao Thủ - Đại kiện tướng: Tính sâu 3-4 nước, chống bẫy ăn quân với Quiescence Search!',
         activeClass: 'bg-rose-600 text-white font-black border-2 border-rose-700 shadow-md scale-105'
+      },
+      'grandmaster': {
+        name: 'Siêu Cao Thủ',
+        emoji: '🔥',
+        desc: '🔥 Siêu Cao Thủ - Kiện tướng Quốc tế: Khai cuộc chuẩn, tính sâu 4-5 nước + Quiescence & đánh giá tàn cuộc!',
+        activeClass: 'bg-gradient-to-r from-red-600 via-orange-600 to-amber-600 text-white font-black border-2 border-red-800 shadow-lg scale-105'
       }
     };
 
@@ -2548,13 +2667,13 @@
     }
 
     function cycleAiDifficulty() {
-      const levels = ['easy', 'medium', 'hard', 'master'];
+      const levels = ['easy', 'medium', 'hard', 'master', 'grandmaster'];
       const nextIdx = (levels.indexOf(aiDifficulty) + 1) % levels.length;
       setAiDifficulty(levels[nextIdx]);
     }
 
     function updateAiDifficultyUI() {
-      const keys = ['easy', 'medium', 'hard', 'master'];
+      const keys = ['easy', 'medium', 'hard', 'master', 'grandmaster'];
       keys.forEach(k => {
         const btn = document.getElementById('diffBtn_' + k);
         if (!btn) return;
@@ -2698,19 +2817,24 @@
       return moves.sort((a, b) => {
         let scoreA = 0;
         let scoreB = 0;
-        if (a.target) scoreA = (PIECE_VALS[a.target] || 0) * 10 - (PIECE_VALS[a.piece] || 0);
-        if (b.target) scoreB = (PIECE_VALS[b.target] || 0) * 10 - (PIECE_VALS[b.piece] || 0);
+        if (a.target) scoreA = (PIECE_VALS[a.target] || 0) * 10 - (PIECE_VALS[a.piece] || 0) + 1000;
+        else if ((a.piece === 'p' && a.to.r === 7) || (a.piece === 'P' && a.to.r === 0)) scoreA = 9000;
+        else if (a.details && a.details.isCastle) scoreA = 120;
+
+        if (b.target) scoreB = (PIECE_VALS[b.target] || 0) * 10 - (PIECE_VALS[b.piece] || 0) + 1000;
+        else if ((b.piece === 'p' && b.to.r === 7) || (b.piece === 'P' && b.to.r === 0)) scoreB = 9000;
+        else if (b.details && b.details.isCastle) scoreB = 120;
         return scoreB - scoreA;
       });
     }
 
-    function generateAllMoves(color, board, enPassant = null) {
+    function generateAllMoves(color, board, enPassant = null, hasMovedState = gameState.hasMoved) {
       const allMoves = [];
       for (let r = 0; r < 8; r++) {
         for (let c = 0; c < 8; c++) {
           const p = board[r][c];
           if ((color === 'w' && isWhite(p)) || (color === 'b' && isBlack(p))) {
-            const moves = generateLegalMoves(r, c, board, enPassant);
+            const moves = generateLegalMoves(r, c, board, enPassant, hasMovedState);
             for (const m of moves) {
               allMoves.push({
                 from: { r, c },
@@ -2756,6 +2880,234 @@
       }
 
       return { board: newBoard, enPassant: nextEnPassant };
+    }
+
+    const KING_TABLE_ENDGAME = [
+      [-50, -30, -30, -30, -30, -30, -30, -50],
+      [-30, -30,   0,   0,   0,   0, -30, -30],
+      [-30, -10,  20,  30,  30,  20, -10, -30],
+      [-30, -10,  30,  40,  40,  30, -10, -30],
+      [-30, -10,  30,  40,  40,  30, -10, -30],
+      [-30, -10,  20,  30,  30,  20, -10, -30],
+      [-30, -20, -10,   0,   0, -10, -20, -30],
+      [-50, -40, -30, -20, -20, -30, -40, -50]
+    ];
+
+    // Đánh giá bàn cờ chuyên sâu cho Cao Thủ & Siêu Cao Thủ (Tàn cuộc, cặp Tượng, Tốt thông, An toàn Vua)
+    function evaluateBoardPro(board) {
+      let score = 0;
+      let hasWhiteKing = false;
+      let hasBlackKing = false;
+      let whiteBishops = 0, blackBishops = 0;
+      let nonKingMaterial = 0;
+      let bKingPos = null, wKingPos = null;
+      const whitePawnCols = [0,0,0,0,0,0,0,0];
+      const blackPawnCols = [0,0,0,0,0,0,0,0];
+
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const p = board[r][c];
+          if (!p) continue;
+          if (p === 'k') { hasBlackKing = true; bKingPos = { r, c }; continue; }
+          if (p === 'K') { hasWhiteKing = true; wKingPos = { r, c }; continue; }
+
+          const val = PIECE_VALS[p] || 0;
+          if (p !== 'p' && p !== 'P') nonKingMaterial += val;
+
+          switch (p) {
+            case 'p': score += 100 + PAWN_TABLE_BLACK[r][c]; blackPawnCols[c]++; break;
+            case 'n': score += 320 + KNIGHT_TABLE[r][c]; break;
+            case 'b': score += 335 + BISHOP_TABLE[r][c]; blackBishops++; break;
+            case 'r': score += 500 + ROOK_TABLE_BLACK[r][c]; break;
+            case 'q': score += 900 + QUEEN_TABLE[r][c]; break;
+
+            case 'P': score -= (100 + PAWN_TABLE_BLACK[7 - r][c]); whitePawnCols[c]++; break;
+            case 'N': score -= (320 + KNIGHT_TABLE[7 - r][c]); break;
+            case 'B': score -= (335 + BISHOP_TABLE[7 - r][c]); whiteBishops++; break;
+            case 'R': score -= (500 + ROOK_TABLE_BLACK[7 - r][c]); break;
+            case 'Q': score -= (900 + QUEEN_TABLE[7 - r][c]); break;
+          }
+        }
+      }
+
+      if (!hasWhiteKing) return 99999;
+      if (!hasBlackKing) return -99999;
+
+      const isEndgame = nonKingMaterial <= 2600;
+      if (bKingPos) score += isEndgame ? KING_TABLE_ENDGAME[bKingPos.r][bKingPos.c] : KING_TABLE_BLACK[bKingPos.r][bKingPos.c];
+      if (wKingPos) score -= isEndgame ? KING_TABLE_ENDGAME[7 - wKingPos.r][wKingPos.c] : KING_TABLE_BLACK[7 - wKingPos.r][wKingPos.c];
+
+      // Cặp Tượng (+35)
+      if (blackBishops >= 2) score += 35;
+      if (whiteBishops >= 2) score -= 35;
+
+      // Tốt chồng, Tốt thông & Xe cột mở
+      for (let c = 0; c < 8; c++) {
+        if (blackPawnCols[c] > 1) score -= (blackPawnCols[c] - 1) * 16;
+        if (whitePawnCols[c] > 1) score += (whitePawnCols[c] - 1) * 16;
+        for (let r = 0; r < 8; r++) {
+          const p = board[r][c];
+          if (p === 'r') {
+            if (blackPawnCols[c] === 0 && whitePawnCols[c] === 0) score += 22;
+            else if (blackPawnCols[c] === 0) score += 10;
+          } else if (p === 'R') {
+            if (blackPawnCols[c] === 0 && whitePawnCols[c] === 0) score -= 22;
+            else if (whitePawnCols[c] === 0) score -= 10;
+          } else if (p === 'p') {
+            let passed = true;
+            for (let rr = r + 1; rr < 7; rr++) {
+              for (let cc = Math.max(0, c - 1); cc <= Math.min(7, c + 1); cc++) {
+                if (board[rr][cc] === 'P') { passed = false; break; }
+              }
+              if (!passed) break;
+            }
+            if (passed) score += 15 + (r - 1) * 10;
+          } else if (p === 'P') {
+            let passed = true;
+            for (let rr = r - 1; rr > 0; rr--) {
+              for (let cc = Math.max(0, c - 1); cc <= Math.min(7, c + 1); cc++) {
+                if (board[rr][cc] === 'p') { passed = false; break; }
+              }
+              if (!passed) break;
+            }
+            if (passed) score -= (15 + (6 - r) * 10);
+          }
+        }
+      }
+
+      return score;
+    }
+
+    // Quiescence Search: tính tiếp các chuỗi ăn quân ở nút lá để tránh bẫy thí quân (Horizon Effect)
+    function quiescence(board, alpha, beta, isBlackTurn, qDepth = 3) {
+      const standPat = evaluateBoardPro(board);
+      if (qDepth <= 0) return standPat;
+
+      if (isBlackTurn) {
+        if (standPat >= beta) return beta;
+        if (alpha < standPat) alpha = standPat;
+
+        const captures = generateAllMoves('b', board, null, {})
+          .filter(m => m.target || (m.piece === 'p' && m.to.r === 7));
+        orderMoves(captures);
+
+        for (const m of captures) {
+          if (m.target === 'K') return 99999;
+          if (standPat + (PIECE_VALS[m.target] || 0) + 180 < alpha) continue; // Delta pruning
+          const next = makeSimMove(board, m);
+          const score = quiescence(next.board, alpha, beta, false, qDepth - 1);
+          if (score >= beta) return beta;
+          if (score > alpha) alpha = score;
+        }
+        return alpha;
+      } else {
+        if (standPat <= alpha) return alpha;
+        if (beta > standPat) beta = standPat;
+
+        const captures = generateAllMoves('w', board, null, {})
+          .filter(m => m.target || (m.piece === 'P' && m.to.r === 0));
+        orderMoves(captures);
+
+        for (const m of captures) {
+          if (m.target === 'k') return -99999;
+          if (standPat - (PIECE_VALS[m.target] || 0) - 180 > beta) continue;
+          const next = makeSimMove(board, m);
+          const score = quiescence(next.board, alpha, beta, true, qDepth - 1);
+          if (score <= alpha) return alpha;
+          if (score < beta) beta = score;
+        }
+        return beta;
+      }
+    }
+
+    function moveKey(m) {
+      return `${m.from.r},${m.from.c}-${m.to.r},${m.to.c}`;
+    }
+
+    // Minimax nâng cao với PV Ordering, Strict Check Legality & Quiescence Search + Deadline
+    function minimaxPro(board, depth, alpha, beta, isBlackTurn, enPassant = null, deadline = Infinity, pvKey = null) {
+      if (Date.now() > deadline) return { score: evaluateBoardPro(board), aborted: true };
+      if (depth <= 0) {
+        return { score: quiescence(board, alpha, beta, isBlackTurn, 3), aborted: false };
+      }
+
+      const color = isBlackTurn ? 'b' : 'w';
+      const rawMoves = generateAllMoves(color, board, enPassant, {});
+      orderMoves(rawMoves);
+      if (pvKey) {
+        const pvIdx = rawMoves.findIndex(m => moveKey(m) === pvKey);
+        if (pvIdx > 0) {
+          const [pvM] = rawMoves.splice(pvIdx, 1);
+          rawMoves.unshift(pvM);
+        }
+      }
+
+      let legalCount = 0;
+
+      if (isBlackTurn) {
+        let maxEval = -Infinity;
+        for (const m of rawMoves) {
+          if (m.target === 'K') return { score: 99999, aborted: false };
+          const next = makeSimMove(board, m);
+          if (isKingInCheck('b', next.board)) continue;
+          legalCount++;
+          const res = minimaxPro(next.board, depth - 1, alpha, beta, false, next.enPassant, deadline, null);
+          if (res.aborted) return { score: maxEval === -Infinity ? evaluateBoardPro(board) : maxEval, aborted: true };
+          if (res.score > maxEval) maxEval = res.score;
+          if (res.score > alpha) alpha = res.score;
+          if (beta <= alpha) break;
+        }
+        if (legalCount === 0) {
+          return { score: isKingInCheck('b', board) ? -90000 - depth * 100 : 0, aborted: false };
+        }
+        return { score: maxEval, aborted: false };
+      } else {
+        let minEval = Infinity;
+        for (const m of rawMoves) {
+          if (m.target === 'k') return { score: -99999, aborted: false };
+          const next = makeSimMove(board, m);
+          if (isKingInCheck('w', next.board)) continue;
+          legalCount++;
+          const res = minimaxPro(next.board, depth - 1, alpha, beta, true, next.enPassant, deadline, null);
+          if (res.aborted) return { score: minEval === Infinity ? evaluateBoardPro(board) : minEval, aborted: true };
+          if (res.score < minEval) minEval = res.score;
+          if (res.score < beta) beta = res.score;
+          if (beta <= alpha) break;
+        }
+        if (legalCount === 0) {
+          return { score: isKingInCheck('w', board) ? 90000 + depth * 100 : 0, aborted: false };
+        }
+        return { score: minEval, aborted: false };
+      }
+    }
+
+    // Sách khai cuộc cơ bản giúp Siêu Cao Thủ khai cuộc chuẩn Kiện tướng
+    function getOpeningBookMove(board, legalMoves) {
+      if (gameState.history.length > 7) return null;
+      const findMove = (fr, fc, tr, tc) => legalMoves.find(m => m.from.r === fr && m.from.c === fc && m.to.r === tr && m.to.c === tc);
+
+      // Nước 1 của Đen: phản công trung tâm ngay lập tức
+      if (gameState.history.length === 1) {
+        if (board[4][4] === 'P') { // 1. e4 -> chọn ngẫu nhiên 1...c5 (Sicilian) hoặc 1...e5
+          return (Math.random() < 0.5 ? findMove(1, 2, 3, 2) : findMove(1, 4, 3, 4)) || null;
+        }
+        if (board[4][3] === 'P') { // 1. d4 -> 1...d5 hoặc 1...Nf6
+          return (Math.random() < 0.5 ? findMove(1, 3, 3, 3) : findMove(0, 6, 2, 5)) || null;
+        }
+        if (board[5][5] === 'N' || board[4][2] === 'P') {
+          return findMove(1, 3, 3, 3) || findMove(0, 6, 2, 5) || null;
+        }
+      }
+      // Nước 2 của Đen sau 1.e4 e5 2.Nf3 -> 2...Nc6
+      if (gameState.history.length === 3 && board[4][4] === 'P' && board[3][4] === 'p' && board[5][5] === 'N') {
+        return findMove(0, 1, 2, 2) || null;
+      }
+      // Ưu tiên Nhập thành ngắn cho Đen nếu đã thông thoáng
+      if (gameState.history.length >= 4 && !gameState.hasMoved['k']) {
+        const castleOO = legalMoves.find(m => m.details && m.details.isCastle && m.to.c === 6);
+        if (castleOO) return castleOO;
+      }
+      return null;
     }
 
     function minimax(board, depth, alpha, beta, isBlackTurn, enPassant = null) {
@@ -2817,7 +3169,14 @@
           return;
         }
 
-        const allBlackMoves = generateAllMoves('b', gameState.board, gameState.enPassantTarget);
+        const rawBlackMoves = generateAllMoves('b', gameState.board, gameState.enPassantTarget, gameState.hasMoved);
+        // Lọc các nước hợp lệ không để Vua Đen tự sát vào chiếu (với mọi cấp độ từ Vừa trở lên)
+        const strictBlackMoves = rawBlackMoves.filter(m => {
+          if (m.target === 'K') return true;
+          const next = makeSimMove(gameState.board, m);
+          return !isKingInCheck('b', next.board);
+        });
+        const allBlackMoves = strictBlackMoves.length > 0 ? strictBlackMoves : rawBlackMoves;
 
         if (allBlackMoves.length === 0) {
           isAiThinking = false;
@@ -2906,31 +3265,82 @@
           if (!chosenMove && candidateMoves.length > 0) {
             chosenMove = candidateMoves[Math.floor(Math.random() * candidateMoves.length)];
           }
-        } else {
-          // 👑 CAO THỦ (Đại Kiện Tướng): Minimax 3-4 ply sâu + Alpha-Beta Pruning
+        } else if (aiDifficulty === 'master') {
+          // 👑 CAO THỦ: Minimax 3-4 ply + Quiescence Search chống bẫy thí quân
           orderMoves(allBlackMoves);
           let bestScore = -Infinity;
           let candidateMoves = [];
 
           const pieceCount = gameState.board.flat().filter(p => p !== '').length;
           const searchDepth = pieceCount <= 14 ? 3 : 2;
+          const deadline = Date.now() + 700;
 
           for (const m of allBlackMoves) {
             if (m.target === 'K') { chosenMove = m; break; }
             const next = makeSimMove(gameState.board, m);
-            let score = minimax(next.board, searchDepth, -Infinity, Infinity, false, next.enPassant);
-            if (m.target) {
-              score += (PIECE_VALS[m.target] || 0) * 0.5;
-            }
+            const res = minimaxPro(next.board, searchDepth, -Infinity, Infinity, false, next.enPassant, deadline, null);
+            const score = res.score;
             if (score > bestScore) {
               bestScore = score;
               candidateMoves = [m];
-            } else if (Math.abs(score - bestScore) < 1) {
+            } else if (Math.abs(score - bestScore) < 2) {
               candidateMoves.push(m);
             }
           }
           if (!chosenMove && candidateMoves.length > 0) {
             chosenMove = candidateMoves[0];
+          }
+        } else {
+          // 🔥 SIÊU CAO THỦ: Khai cuộc chuẩn + Iterative Deepening (depth 3 -> 4/5) + Quiescence Search + Tàn cuộc
+          const bookMove = getOpeningBookMove(gameState.board, allBlackMoves);
+          if (bookMove) {
+            chosenMove = bookMove;
+          } else {
+            orderMoves(allBlackMoves);
+            const pieceCount = gameState.board.flat().filter(p => p !== '').length;
+            const maxDepth = pieceCount <= 12 ? 4 : 3; // +1 root = depth 4-5 ply + quiescence 3 ply = tới 8 ply chiến thuật!
+            const deadline = Date.now() + 1050;
+            let bestMoveOverall = allBlackMoves[0];
+
+            for (let d = 2; d <= maxDepth; d++) {
+              if (Date.now() > deadline) break;
+              let iterBestMove = null;
+              let iterBestScore = -Infinity;
+              let aborted = false;
+
+              // Đưa nước tốt nhất vòng trước lên đầu (PV Ordering)
+              const pvIdx = allBlackMoves.indexOf(bestMoveOverall);
+              if (pvIdx > 0) {
+                allBlackMoves.splice(pvIdx, 1);
+                allBlackMoves.unshift(bestMoveOverall);
+              }
+
+              for (const m of allBlackMoves) {
+                if (m.target === 'K') {
+                  iterBestMove = m;
+                  iterBestScore = 99999;
+                  break;
+                }
+                const next = makeSimMove(gameState.board, m);
+                const res = minimaxPro(next.board, d, -Infinity, Infinity, false, next.enPassant, deadline, null);
+                if (res.aborted) {
+                  aborted = true;
+                  break;
+                }
+                if (res.score > iterBestScore) {
+                  iterBestScore = res.score;
+                  iterBestMove = m;
+                }
+              }
+
+              if (!aborted && iterBestMove) {
+                bestMoveOverall = iterBestMove;
+                if (iterBestScore >= 90000) break; // Tìm thấy chiếu hết cưỡng bức
+              } else {
+                break;
+              }
+            }
+            chosenMove = bestMoveOverall;
           }
         }
 
@@ -3035,8 +3445,8 @@
       renderFullChessboard();
     }
 
-    // Tính toán nước đi hợp lệ
-    function generateLegalMoves(r, c, board = gameState.board, enPassant = gameState.enPassantTarget) {
+    // Tính toán nước đi hợp lệ (Chuẩn FIDE cho cả Nhập Thành bên Trắng & Đen)
+    function generateLegalMoves(r, c, board = gameState.board, enPassant = gameState.enPassantTarget, hasMovedState = gameState.hasMoved) {
       const piece = board[r][c];
       if (!piece) return [];
       const moves = [];
@@ -3115,16 +3525,33 @@
           }
         }
 
-        // Nhập Thành
+        // Nhập Thành (Kiểm tra Vua & Xe còn nguyên vị trí, ô giữa trống, và Vua không bị chiếu / đi qua ô bị chiếu)
         const row = isWhitePiece ? 7 : 0;
-        const kingNotMoved = isWhitePiece ? !gameState.hasMoved['K'] : !gameState.hasMoved['k'];
-        if (r === row && c === 4 && kingNotMoved) {
-          const rookNotMoved = isWhitePiece ? !gameState.hasMoved['R_h1'] : !gameState.hasMoved['r_h8'];
-          if (rookNotMoved && !board[row][5] && !board[row][6]) {
+        const expectedRook = isWhitePiece ? 'R' : 'r';
+        const enemyColor = isWhitePiece ? 'b' : 'w';
+        const hm = hasMovedState || {};
+        const kingNotMoved = isWhitePiece ? !hm['K'] : !hm['k'];
+        if (r === row && c === 4 && kingNotMoved && !isSquareAttacked(row, 4, enemyColor, board)) {
+          // Nhập thành ngắn (O-O: Vua e -> g, Xe h -> f)
+          const rookHNotMoved = isWhitePiece ? !hm['R_h1'] : !hm['r_h8'];
+          if (
+            rookHNotMoved &&
+            board[row][7] === expectedRook &&
+            !board[row][5] && !board[row][6] &&
+            !isSquareAttacked(row, 5, enemyColor, board) &&
+            !isSquareAttacked(row, 6, enemyColor, board)
+          ) {
             moves.push({ r: row, c: 6, isCapture: false, isCastle: true });
           }
-          const rookQNotMoved = isWhitePiece ? !gameState.hasMoved['R_a1'] : !gameState.hasMoved['r_a8'];
-          if (rookQNotMoved && !board[row][1] && !board[row][2] && !board[row][3]) {
+          // Nhập thành dài (O-O-O: Vua e -> c, Xe a -> d)
+          const rookANotMoved = isWhitePiece ? !hm['R_a1'] : !hm['r_a8'];
+          if (
+            rookANotMoved &&
+            board[row][0] === expectedRook &&
+            !board[row][1] && !board[row][2] && !board[row][3] &&
+            !isSquareAttacked(row, 3, enemyColor, board) &&
+            !isSquareAttacked(row, 2, enemyColor, board)
+          ) {
             moves.push({ r: row, c: 2, isCapture: false, isCastle: true });
           }
         }
